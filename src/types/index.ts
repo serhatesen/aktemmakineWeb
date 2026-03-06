@@ -1,4 +1,4 @@
-export type BrandSlug = 'viper' | 'nilfisk' | 'karcher' | 'rottest' | 'smart';
+export type BrandSlug = 'viper' | 'nilfisk' | 'karcher' | 'rottest' | 'smart' | 'orka';
 
 export type CategorySlug = 
   | 'zemin-temizleme'
@@ -8,13 +8,16 @@ export type CategorySlug =
   | 'yikama'
   | 'hali-yikama'
   | 'basincli-yikama'
-  | 'aksesuar';
+  | 'aksesuar'
+  | 'pad'
+  | 'aparat'
+  | 'kimyasal';
 
 export interface Brand {
   id: BrandSlug;
   name: string;
   slug: BrandSlug;
-  logo: string;
+  logo?: string;
   description: string;
 }
 
@@ -32,4 +35,15 @@ export interface Product {
   images: string[];
   featured: boolean;
   relatedProducts: string[];
+}
+
+export interface Accessory {
+  id: string;
+  name: string;
+  slug: string;
+  category: CategorySlug;
+  brand: BrandSlug;
+  description: string;
+  images: string[];
+  compatibleProducts: string[];
 }
