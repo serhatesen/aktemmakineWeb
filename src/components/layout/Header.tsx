@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { Menu, X, Phone, ChevronDown } from 'lucide-react';
+import { Menu, X, Phone, ChevronDown, Search } from 'lucide-react';
 
 const PHONE_NUMBER = '+905016422022';
 const PHONE_DISPLAY = '0501 642 20 22';
@@ -148,6 +148,13 @@ export default function Header() {
 
           {/* Phone & CTA */}
           <div className="hidden md:flex items-center gap-4">
+            <Link
+              href="/"
+              className="flex items-center gap-2 text-white hover:text-accent transition-colors"
+              aria-label="Ara"
+            >
+              <Search size={18} />
+            </Link>
             <a
               href={`tel:${PHONE_NUMBER}`}
               className="flex items-center gap-2 text-accent hover:text-white transition-colors"
@@ -259,6 +266,14 @@ export default function Header() {
               </div>
             ))}
             <div className="pt-4 border-t border-white/10 space-y-3">
+              <Link
+                href="/"
+                className="flex items-center gap-2 px-4 py-3 text-white hover:text-accent"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <Search size={18} />
+                <span>Ara</span>
+              </Link>
               <a
                 href={`tel:${PHONE_NUMBER}`}
                 className="flex items-center gap-2 px-4 py-3 text-accent"
