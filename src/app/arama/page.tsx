@@ -3,6 +3,40 @@ import { Metadata } from 'next';
 import SearchFilters from './components/SearchFilters';
 import ProductGridWrapper from './components/ProductGridWrapper';
 import { products } from '@/data/products';
+import { Product } from '@/types';
+
+const USAGE_TYPE_KEYS: Record<string, string[]> = {
+  'Binicili': ['binicili', 'ride-on', 'ride on', 'süpürücü'],
+  'İticili': ['iticili', 'itme', 'push', 't'],
+  'Manuel': ['manuel', 'el', 'hand'],
+};
+
+const CAPACITY_RANGES: Record<number, { min: number; max: number }> = {
+  50: { min: 40, max: 60 },
+  75: { min: 65, max: 85 },
+  110: { min: 100, max: 120 },
+  180: { min: 150, max: 200 },
+  200: { min: 180, max: 220 },
+  320: { min: 280, max: Infinity },
+};
+
+const AREA_SIZE_RANGES: Record<string, { min: number; max: number }> = {
+  '<500m²': { min: 0, max: 30 },
+  '500-1000m²': { min: 30, max: 60 },
+  '1000-2000m²': { min: 60, max: 150 },
+  '>2000m²': { min: 150, max: Infinity },
+};
+
+const POWER_SOURCE_SPECS: Record<string, { keywords: string[]; specs: Record<string, string> }> = {
+  'Akülü': {
+    keywords: ['akülü', 'battery', 'akü'],
+    specs: { 'Voltaj': 'V', 'Akü Kapasitesi': '' },
+  },
+  'Kablolu': {
+    keywords: ['kablolu', 'kablı', 'şebeke'],
+    specs: { 'Voltaj': '220V' },
+  },
+};
 
 export const metadata: Metadata = {
   title: 'Ürün Ara - Endüstriyel Temizlik Makineleri',
@@ -30,78 +64,63 @@ function filterProducts(
   areaSize: string,
   powerSources: string[],
   cleaningTypes: string[]
-) {
-  return products.filter((product) => {
+): Product[] {
+  return products.filter((product: Product) => {
+    const specs = product.specifications || {};
+
     if (usageTypes.length > 0) {
       const hasMatchingUsageType = usageTypes.some((type) => {
-        if (type === 'Binicili') {
-          return product.name.toLowerCase().includes('binicili') || 
-                 product.name.toLowerCase().includes('r') ||
-                 product.category === 'zemin-temizleme';
-        }
-        if (type === 'İticili') {
-          return product.name.toLowerCase().includes('iticili') ||
-                 product.name.toLowerCase().includes('b') ||
-                 product.name.toLowerCase().includes('t');
-        }
-        if (type === 'Manuel') {
-          return product.name.toLowerCase().includes('manuel') ||
-                 product.name.toLowerCase().includes('c');
-        }
-        return false;
+        const keywords = USAGE_TYPE_KEYS[type] || [];
+        const nameLower = product.name.toLowerCase();
+        
+        const matchesKeyword = keywords.some((keyword) => nameLower.includes(keyword.toLowerCase()));
+        
+        const matchesCategory = type === 'Binicili' && product.category === 'zemin-temizleme';
+        
+        return matchesKeyword || matchesCategory;
       });
       if (!hasMatchingUsageType) return false;
     }
 
     if (capacities.length > 0) {
-      const tankCapacity = parseInt(product.specifications['Tank Kapasitesi'] || 
-                                   product.specifications['Hazne Kapasitesi'] || 
+      const tankCapacity = parseInt(specs['Tank Kapasitesi'] || 
+                                   specs['Hazne Kapasitesi'] || 
                                    '0');
       const hasMatchingCapacity = capacities.some((cap) => {
-        if (cap === 50) return tankCapacity >= 40 && tankCapacity <= 60;
-        if (cap === 75) return tankCapacity >= 65 && tankCapacity <= 85;
-        if (cap === 110) return tankCapacity >= 100 && tankCapacity <= 120;
-        if (cap === 180) return tankCapacity >= 150 && tankCapacity <= 200;
-        if (cap === 200) return tankCapacity >= 180 && tankCapacity <= 220;
-        if (cap === 320) return tankCapacity >= 280;
-        return false;
+        const range = CAPACITY_RANGES[cap];
+        return range && tankCapacity >= range.min && tankCapacity <= range.max;
       });
       if (!hasMatchingCapacity) return false;
     }
 
     if (areaSize) {
-      const tankCapacity = parseInt(product.specifications['Tank Kapasitesi'] || '0');
-      let matchesArea = false;
-      
-      if (areaSize === '<500m²') {
-        matchesArea = tankCapacity <= 30;
-      } else if (areaSize === '500-1000m²') {
-        matchesArea = tankCapacity > 30 && tankCapacity <= 60;
-      } else if (areaSize === '1000-2000m²') {
-        matchesArea = tankCapacity > 60 && tankCapacity <= 150;
-      } else if (areaSize === '>2000m²') {
-        matchesArea = tankCapacity > 150;
-      }
+      const tankCapacity = parseInt(specs['Tank Kapasitesi'] || '0');
+      const range = AREA_SIZE_RANGES[areaSize];
+      const matchesArea = range && tankCapacity >= range.min && tankCapacity <= range.max;
       
       if (!matchesArea) return false;
     }
 
     if (powerSources.length > 0) {
       const hasMatchingPower = powerSources.some((source) => {
-        if (source === 'Akülü') {
-          return product.name.toLowerCase().includes('akülü') ||
-                 product.name.toLowerCase().includes('battery') ||
-                 product.specifications['Voltaj']?.includes('V') ||
-                 product.specifications['Akü Kapasitesi'] !== undefined;
-        }
-        if (source === 'Kablolu') {
-          return product.name.toLowerCase().includes('kablolu') ||
-                 product.name.toLowerCase().includes('kablı') ||
-                 product.specifications['Voltaj'] === '220V' ||
-                 product.specifications['Voltaj'] === '380-400V' ||
-                 product.specifications['Voltaj'] === '380V';
-        }
-        return false;
+        const sourceConfig = POWER_SOURCE_SPECS[source];
+        if (!sourceConfig) return false;
+
+        const nameLower = product.name.toLowerCase();
+        const matchesKeyword = sourceConfig.keywords.some((keyword) => 
+          nameLower.includes(keyword.toLowerCase())
+        );
+
+        const matchesSpec = Object.entries(sourceConfig.specs).some(([key, value]) => {
+          const specValue = specs[key];
+          if (!specValue) return false;
+          return value ? specValue === value : specValue.includes('V');
+        });
+
+        const hasBatterySpec = specs['Akü Kapasitesi'] !== undefined;
+        const matchesBattery = source === 'Akülü' && hasBatterySpec;
+
+        return matchesKeyword || matchesSpec || matchesBattery;
       });
       if (!hasMatchingPower) return false;
     }
