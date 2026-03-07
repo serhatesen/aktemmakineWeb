@@ -1,42 +1,12 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { blogPosts } from '@/data/blogPosts';
 
 export const metadata: Metadata = {
   title: 'Blog - Endüstriyel Temizlik Makinesi Rehberleri | Aktem Makine',
   description: 'Endüstriyel temizlik makinesi seçim rehberi, bakım ipuçları ve sektör haberleri. Aktem Makine blog.',
   keywords: ['endüstriyel temizlik', 'zemin temizleme makinesi', 'temizlik makinesi seçimi', 'bakım rehberi'],
 };
-
-const posts = [
-  {
-    slug: 'endustriyel-temizlik-makinesi-nasil-secilir',
-    title: 'Endüstriyel Temizlik Makinesi Nasıl Seçilir?',
-    excerpt: 'İşletmeniz için doğru temizlik makinesini seçerken dikkat etmeniz gereken faktörler ve püf noktaları.',
-    category: 'Rehber',
-    date: '15 Şubat 2026',
-  },
-  {
-    slug: 'zemin-temizleme-makinesi-nedir',
-    title: 'Zemin Temizleme Makinesi Nedir?',
-    excerpt: 'Zemin temizleme makinelerinin çalışma prensipleri, türleri ve kullanım alanları hakkında kapsamlı bilgi.',
-    category: 'Bilgi',
-    date: '10 Şubat 2026',
-  },
-  {
-    slug: 'avm-temizlik-makineleri',
-    title: 'AVM Temizlik Makineleri Çözümleri',
-    excerpt: 'Alışveriş merkezleri için en uygun temizlik makinesi seçenekleri ve öneriler.',
-    category: 'Sektör',
-    date: '5 Şubat 2026',
-  },
-  {
-    slug: 'fabrika-temizlik-makineleri',
-    title: 'Fabrika ve Üretim Tesisleri İçin Temizlik',
-    excerpt: 'Fabrikalarda endüstriyel temizlik ihtiyaçları ve çözüm önerileri.',
-    category: 'Sektör',
-    date: '1 Şubat 2026',
-  },
-];
 
 export default function BlogPage() {
   return (
@@ -55,7 +25,7 @@ export default function BlogPage() {
       <section className="py-16">
         <div className="container-custom">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {posts.map((post) => (
+            {blogPosts.map((post) => (
               <article key={post.slug} className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
                 <div className="bg-primary/5 h-48 flex items-center justify-center">
                   <span className="text-primary font-semibold">Blog</span>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { products } from '@/data/products';
 import { brands } from '@/data/brands';
 import { Metadata } from 'next';
@@ -54,9 +55,19 @@ export default function ProductsPage() {
               className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-all group"
             >
               <div className="relative h-56 bg-gray-100">
-                <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-                  <span className="text-sm px-4 text-center">Ürün Görseli</span>
-                </div>
+                {product.images[0] ? (
+                  <Image
+                    src={product.images[0]}
+                    alt={product.name}
+                    fill
+                    className="object-contain p-4"
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center text-gray-400">
+                    <span className="text-sm px-4 text-center">Ürün Görseli</span>
+                  </div>
+                )}
                 <div className="absolute top-3 right-3 bg-primary text-white text-xs px-3 py-1 rounded-full">
                   {product.brand.toUpperCase()}
                 </div>

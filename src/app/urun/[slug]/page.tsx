@@ -107,16 +107,37 @@ export default async function ProductPage({ params }: Props) {
             {/* Gallery */}
             <div>
               <div className="relative h-96 bg-white rounded-xl shadow-md overflow-hidden mb-4">
-                <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-                  <span className="text-lg">Ürün Görseli</span>
-                </div>
+                {product.images[0] ? (
+                  <Image
+                    src={product.images[0]}
+                    alt={product.name}
+                    fill
+                    className="object-contain p-4"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    priority
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center text-gray-400">
+                    <span className="text-lg">Ürün Görseli</span>
+                  </div>
+                )}
               </div>
               <div className="grid grid-cols-3 gap-4">
                 {product.images.slice(1, 4).map((img, i) => (
                   <div key={i} className="relative h-24 bg-white rounded-lg shadow-sm overflow-hidden">
-                    <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-xs">
-                      Görsel {i + 2}
-                    </div>
+                    {img ? (
+                      <Image
+                        src={img}
+                        alt={`${product.name} - Görsel ${i + 2}`}
+                        fill
+                        className="object-contain p-2"
+                        sizes="(max-width: 768px) 33vw, 16vw"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-xs">
+                        Görsel {i + 2}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -267,8 +288,20 @@ export default async function ProductPage({ params }: Props) {
                   href={`/urun/${related.slug}`}
                   className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group"
                 >
-                  <div className="h-40 bg-gray-100 flex items-center justify-center">
-                    <span className="text-gray-400 text-sm">Ürün Görseli</span>
+                  <div className="h-40 bg-gray-100 relative">
+                    {related.images[0] ? (
+                      <Image
+                        src={related.images[0]}
+                        alt={related.name}
+                        fill
+                        className="object-contain p-2"
+                        sizes="(max-width: 768px) 50vw, 25vw"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="text-gray-400 text-sm">Ürün Görseli</span>
+                      </div>
+                    )}
                   </div>
                   <div className="p-4">
                     <h3 className="font-semibold group-hover:text-primary transition-colors">

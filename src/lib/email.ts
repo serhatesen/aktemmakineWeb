@@ -1,14 +1,19 @@
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 
-const transporter = nodemailer.createTransport({
-  host: process.env.EMAIL_HOST || 'smtp.gmail.com',
-  port: Number(process.env.EMAIL_PORT) || 465,
-  secure: true,
-  auth: {
-    user: process.env.EMAIL_USER || '',
-    pass: process.env.EMAIL_PASS || '',
-  },
-});
+const EMAIL_FROM = process.env.EMAIL_FROM || 'noreply@aktemmakine.com';
+const EMAIL_TO = process.env.EMAIL_TO || 'satis@aktemmakine.com';
+
+function getResend(): Resend | null {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return null;
+  }
+  return new Resend(apiKey);
+}
+
+export function isEmailConfigured(): boolean {
+  return !!process.env.RESEND_API_KEY;
+}
 
 export interface TeklifEmailData {
   urun: string;
@@ -19,20 +24,23 @@ export interface TeklifEmailData {
   mesaj?: string;
 }
 
-export async function sendTeklifEmail(data: TeklifEmailData) {
-  const mailOptions = {
-    from: process.env.EMAIL_USER || 'satis@aktemmakine.com',
-    to: 'satis@aktemmakine.com',
-    subject: `WEB SİTESİ TEKLİF TALEBİ – ${data.urun}`,
-    text: `
+export async function sendTeklifEmail(data: TeklifEmailData): Promise<{ success: boolean; error?: string }> {
+  const resend = getResend();
+  
+  if (!resend) {
+    return { success: false, error: 'E-posta servisi yapılandırılmamış. Lütfen daha sonra tekrar deneyin veya WhatsApp üzerinden iletişime geçin.' };
+  }
+
+  const textContent = `
 Ürün: ${data.urun}
 Ad Soyad: ${data.adSoyad}
 Telefon: ${data.telefon}
 E-posta: ${data.email}
 Firma: ${data.firma || '-'}
 Mesaj: ${data.mesaj || '-'}
-    `.trim(),
-    html: `
+  `.trim();
+
+  const htmlContent = `
 <!DOCTYPE html>
 <html>
 <head>
@@ -81,8 +89,19 @@ Mesaj: ${data.mesaj || '-'}
   </div>
 </body>
 </html>
-    `.trim(),
-  };
+  `.trim();
 
-  return transporter.sendMail(mailOptions);
+  try {
+    await resend.emails.send({
+      from: EMAIL_FROM,
+      to: EMAIL_TO,
+      subject: `WEB SİTESİ TEKLİF TALEBİ – ${data.urun}`,
+      text: textContent,
+      html: htmlContent,
+    });
+    return { success: true };
+  } catch (error) {
+    console.error('Email send error:', error);
+    return { success: false, error: 'E-posta gönderilirken bir hata oluştu. Lütfen WhatsApp üzerinden iletişime geçin.' };
+  }
 }

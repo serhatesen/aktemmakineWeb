@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { Turnstile } from '@marsidev/react-turnstile';
 
 interface FormData {
   adSoyad: string;
@@ -22,6 +23,8 @@ export default function QuoteForm({ productName }: QuoteFormProps) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const turnstileRef = useRef<any>(null);
 
   const {
     register,
@@ -33,6 +36,12 @@ export default function QuoteForm({ productName }: QuoteFormProps) {
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     setError(null);
+
+    if (!turnstileToken) {
+      setError('Lütfen güvenlik doğrulamasını tamamlayın.');
+      setIsSubmitting(false);
+      return;
+    }
 
     // Honeypot check
     if (data.website) {
@@ -49,6 +58,7 @@ export default function QuoteForm({ productName }: QuoteFormProps) {
         body: JSON.stringify({
           ...data,
           urun: productName || data.urun || 'Genel Talep',
+          turnstileToken,
         }),
       });
 
@@ -204,6 +214,13 @@ export default function QuoteForm({ productName }: QuoteFormProps) {
           <p>{error}</p>
         </div>
       )}
+
+      <Turnstile
+        ref={turnstileRef}
+        siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''}
+        onSuccess={setTurnstileToken}
+        onError={() => setTurnstileToken(null)}
+      />
 
       <button
         type="submit"

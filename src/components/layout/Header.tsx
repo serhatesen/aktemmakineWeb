@@ -1,8 +1,14 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { Menu, X, Phone, ChevronDown } from 'lucide-react';
+
+const PHONE_NUMBER = '+905016422022';
+const PHONE_DISPLAY = '0501 642 20 22';
+const PHONE_FORMATTED = '0501 642 20 22';
+
+const BREAKPOINT_LG = 1024;
 
 const brands = [
   { href: '/marka/viper', label: 'Viper', description: 'Zemin temizleme' },
@@ -19,7 +25,9 @@ const cleaningDevices = [
   { href: '/aparat/kimyasallar', label: 'Kimyasallar', description: 'Yağ sökücü, otomat' },
 ];
 
-const navLinks = [
+type NavLinkItem = { href: string; label: string } | { type: 'dropdown'; label: string; key: string };
+
+const navLinks: NavLinkItem[] = [
   { href: '/urun', label: 'Ürünler' },
   { type: 'dropdown', label: 'Markalar', key: 'brands' },
   { type: 'dropdown', label: 'Temizlik Aparatları', key: 'devices' },
@@ -45,17 +53,17 @@ export default function Header() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleDropdownHover = (key: string | null) => {
-    if (window.innerWidth >= 1024) {
+  const handleDropdownHover = useCallback((key: string | null) => {
+    if (window.innerWidth >= BREAKPOINT_LG) {
       setActiveDropdown(key);
     }
-  };
+  }, []);
 
-  const handleDropdownClick = (key: string) => {
-    if (window.innerWidth < 1024) {
-      setActiveDropdown(activeDropdown === key ? null : key);
+  const handleDropdownClick = useCallback((key: string) => {
+    if (window.innerWidth < BREAKPOINT_LG) {
+      setActiveDropdown((prev) => (prev === key ? null : key));
     }
-  };
+  }, []);
 
   const getDropdownContent = (key: string) => {
     if (key === 'brands') return brands;
@@ -106,13 +114,14 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-1" ref={dropdownRef}>
-            {navLinks.map((link, index) => (
-              <div key={index} className="relative">
+            {navLinks.map((link) => (
+              <div key={link.label} className="relative">
                 {'type' in link && link.type === 'dropdown' ? (
                   <button
                     onMouseEnter={() => handleDropdownHover(link.key)}
                     onMouseLeave={() => handleDropdownHover(null)}
                     onClick={() => handleDropdownClick(link.key)}
+                    aria-expanded={activeDropdown === link.key}
                     className={`flex items-center gap-1 px-3 py-2 text-sm transition-colors duration-200 rounded-md hover:bg-white/5 ${
                       activeDropdown === link.key ? 'text-accent' : 'text-white'
                     }`}
@@ -127,7 +136,7 @@ export default function Header() {
                   </button>
                 ) : (
                   <Link
-                    href={link.href as string}
+                    href={('href' in link ? link.href : '')}
                     className="px-3 py-2 text-sm hover:text-accent transition-colors duration-200 rounded-md hover:bg-white/5"
                   >
                     {link.label}
@@ -140,11 +149,11 @@ export default function Header() {
           {/* Phone & CTA */}
           <div className="hidden md:flex items-center gap-4">
             <a
-              href="tel:+905016422022"
+              href={`tel:${PHONE_NUMBER}`}
               className="flex items-center gap-2 text-accent hover:text-white transition-colors"
             >
               <Phone size={18} />
-              <span className="text-sm font-medium">0501 642 20 22</span>
+              <span className="text-sm font-medium">{PHONE_DISPLAY}</span>
             </a>
             <Link
               href="/teklif-al"
@@ -192,8 +201,8 @@ export default function Header() {
       {isMenuOpen && (
         <div className="lg:hidden border-t border-white/10">
           <nav className="container-custom py-4 space-y-2">
-            {navLinks.map((link, index) => (
-              <div key={index}>
+            {navLinks.map((link) => (
+              <div key={link.label}>
                 {'type' in link && link.type === 'dropdown' ? (
                   <div>
                     <button
@@ -240,7 +249,7 @@ export default function Header() {
                   </div>
                 ) : (
                   <Link
-                    href={link.href}
+                    href={('href' in link ? link.href : '')}
                     className="block px-4 py-3 hover:bg-white/5 rounded-lg transition-colors"
                     onClick={() => setIsMenuOpen(false)}
                   >
@@ -251,11 +260,11 @@ export default function Header() {
             ))}
             <div className="pt-4 border-t border-white/10 space-y-3">
               <a
-                href="tel:+905016422022"
+                href={`tel:${PHONE_NUMBER}`}
                 className="flex items-center gap-2 px-4 py-3 text-accent"
               >
                 <Phone size={18} />
-                <span>0501 642 20 22</span>
+                <span>{PHONE_FORMATTED}</span>
               </a>
               <Link
                 href="/teklif-al"

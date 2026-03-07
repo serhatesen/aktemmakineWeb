@@ -5,6 +5,7 @@ import Footer from '@/components/layout/Footer';
 import FloatingButtons from '@/components/layout/FloatingButtons';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://aktemmakine.com'),
   title: {
     default: 'Aktem Makine - Endüstriyel Temizlik Makineleri',
     template: '%s | Aktem Makine',

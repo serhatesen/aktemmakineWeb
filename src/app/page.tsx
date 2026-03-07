@@ -94,9 +94,19 @@ export default function HomePage() {
                 className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow group"
               >
                 <div className="relative h-48 bg-gray-100">
-                  <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-                    <span className="text-sm">Ürün Görseli</span>
-                  </div>
+                  {product.images[0] ? (
+                    <Image
+                      src={product.images[0]}
+                      alt={product.name}
+                      fill
+                      className="object-contain p-4"
+                      sizes="(max-width: 768px) 50vw, 20vw"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-gray-400">
+                      <span className="text-sm">Ürün Görseli</span>
+                    </div>
+                  )}
                   <div className="absolute top-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded">
                     {product.brand.toUpperCase()}
                   </div>

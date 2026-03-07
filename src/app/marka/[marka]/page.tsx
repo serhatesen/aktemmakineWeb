@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { brands, getBrandBySlug } from '@/data/brands';
 import { getProductsByBrand } from '@/data/products';
 
@@ -60,7 +61,7 @@ export default async function BrandPage({ params }: Props) {
           </h2>
         </div>
 
-        {brandProducts.length > 0 ? (
+          {brandProducts.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {brandProducts.map((product) => (
               <Link
@@ -69,9 +70,19 @@ export default async function BrandPage({ params }: Props) {
                 className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group"
               >
                 <div className="relative h-56 bg-gray-100">
-                  <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-                    <span className="text-sm px-4 text-center">Ürün Görseli</span>
-                  </div>
+                  {product.images[0] ? (
+                    <Image
+                      src={product.images[0]}
+                      alt={product.name}
+                      fill
+                      className="object-contain p-4"
+                      sizes="(max-width: 768px) 50vw, 25vw"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-gray-400">
+                      <span className="text-sm px-4 text-center">Ürün Görseli</span>
+                    </div>
+                  )}
                   <div className="absolute top-3 right-3 bg-primary text-white text-xs px-3 py-1 rounded-full">
                     {product.category}
                   </div>
