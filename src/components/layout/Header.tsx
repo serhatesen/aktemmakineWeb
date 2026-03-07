@@ -1,14 +1,28 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X, Phone, ChevronDown } from 'lucide-react';
+
+const brands = [
+  { href: '/marka/viper', label: 'Viper', description: 'Zemin temizleme' },
+  { href: '/marka/nilfisk', label: 'Nilfisk', description: 'Endüstriyel vakum' },
+  { href: '/marka/karcher', label: 'Karcher', description: 'Yüksek basınç' },
+  { href: '/marka/rottest', label: 'Rottest', description: 'Yıkama sistemleri' },
+  { href: '/marka/smart', label: 'Smart', description: 'İnovatif çözümler' },
+  { href: '/marka/orka', label: 'Orka', description: 'Flexi zemin makinesi' },
+];
+
+const cleaningDevices = [
+  { href: '/aparat/padler', label: 'Padler', description: '35, 43, 51 cm' },
+  { href: '/aparat/aparatlar', label: 'Aparatlar', description: 'Fırça, kanal açma' },
+  { href: '/aparat/kimyasallar', label: 'Kimyasallar', description: 'Yağ sökücü, otomat' },
+];
 
 const navLinks = [
   { href: '/urun', label: 'Ürünler' },
-  { href: '/marka/viper', label: 'Viper' },
-  { href: '/marka/nilfisk', label: 'Nilfisk' },
-  { href: '/marka/karcher', label: 'Karcher' },
+  { type: 'dropdown', label: 'Markalar', key: 'brands' },
+  { type: 'dropdown', label: 'Temizlik Aparatları', key: 'devices' },
   { href: '/temizlik-makinesi-kiralama', label: 'Kiralama' },
   { href: '/servis', label: 'Servis' },
   { href: '/sektorler', label: 'Sektörler' },
@@ -18,6 +32,66 @@ const navLinks = [
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setActiveDropdown(null);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const handleDropdownHover = (key: string | null) => {
+    if (window.innerWidth >= 1024) {
+      setActiveDropdown(key);
+    }
+  };
+
+  const handleDropdownClick = (key: string) => {
+    if (window.innerWidth < 1024) {
+      setActiveDropdown(activeDropdown === key ? null : key);
+    }
+  };
+
+  const getDropdownContent = (key: string) => {
+    if (key === 'brands') return brands;
+    if (key === 'devices') return cleaningDevices;
+    return [];
+  };
+
+  const renderDropdownItems = (items: typeof brands) => (
+    <div className="grid grid-cols-1 gap-2">
+      {items.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          className="flex items-center gap-3 p-3 rounded-lg hover:bg-white/10 transition-all duration-200 group"
+          onClick={() => {
+            setActiveDropdown(null);
+            setIsMenuOpen(false);
+          }}
+        >
+          <div className="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center">
+            <span className="text-accent font-bold text-sm">
+              {item.label.charAt(0)}
+            </span>
+          </div>
+          <div>
+            <span className="block text-white font-medium group-hover:text-accent transition-colors">
+              {item.label}
+            </span>
+            <span className="block text-xs text-gray-400">
+              {item.description}
+            </span>
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
 
   return (
     <header className="bg-secondary text-white sticky top-0 z-50 shadow-lg">
@@ -31,15 +105,35 @@ export default function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="px-3 py-2 text-sm hover:text-accent transition-colors duration-200 rounded-md hover:bg-white/5"
-              >
-                {link.label}
-              </Link>
+          <nav className="hidden lg:flex items-center space-x-1" ref={dropdownRef}>
+            {navLinks.map((link, index) => (
+              <div key={index} className="relative">
+                {'type' in link && link.type === 'dropdown' ? (
+                  <button
+                    onMouseEnter={() => handleDropdownHover(link.key)}
+                    onMouseLeave={() => handleDropdownHover(null)}
+                    onClick={() => handleDropdownClick(link.key)}
+                    className={`flex items-center gap-1 px-3 py-2 text-sm transition-colors duration-200 rounded-md hover:bg-white/5 ${
+                      activeDropdown === link.key ? 'text-accent' : 'text-white'
+                    }`}
+                  >
+                    {link.label}
+                    <ChevronDown
+                      size={16}
+                      className={`transition-transform duration-200 ${
+                        activeDropdown === link.key ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                ) : (
+                  <Link
+                    href={link.href as string}
+                    className="px-3 py-2 text-sm hover:text-accent transition-colors duration-200 rounded-md hover:bg-white/5"
+                  >
+                    {link.label}
+                  </Link>
+                )}
+              </div>
             ))}
           </nav>
 
@@ -71,19 +165,89 @@ export default function Header() {
         </div>
       </div>
 
+      {/* Desktop Dropdown Overlay */}
+      {activeDropdown && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40"
+          onClick={() => setActiveDropdown(null)}
+        />
+      )}
+
+      {/* Desktop Dropdown Menus */}
+      <div
+        className={`hidden lg:block absolute left-0 right-0 bg-secondary border-t border-white/10 shadow-xl z-50 transition-all duration-300 ${
+          activeDropdown ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2 pointer-events-none'
+        }`}
+        onMouseEnter={() => handleDropdownHover(activeDropdown)}
+        onMouseLeave={() => setActiveDropdown(null)}
+      >
+        <div className="container-custom py-6">
+          <div className="grid grid-cols-3 gap-6 max-w-4xl mx-auto">
+            {activeDropdown && renderDropdownItems(getDropdownContent(activeDropdown))}
+          </div>
+        </div>
+      </div>
+
       {/* Mobile Menu */}
       {isMenuOpen && (
         <div className="lg:hidden border-t border-white/10">
           <nav className="container-custom py-4 space-y-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="block px-4 py-3 hover:bg-white/5 rounded-lg transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {link.label}
-              </Link>
+            {navLinks.map((link, index) => (
+              <div key={index}>
+                {'type' in link && link.type === 'dropdown' ? (
+                  <div>
+                    <button
+                      onClick={() => handleDropdownClick(link.key)}
+                      className="flex items-center justify-between w-full px-4 py-3 hover:bg-white/5 rounded-lg transition-colors"
+                    >
+                      <span>{link.label}</span>
+                      <ChevronDown
+                        size={20}
+                        className={`transition-transform duration-200 ${
+                          activeDropdown === link.key ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {activeDropdown === link.key && (
+                      <div className="mt-2 ml-4 space-y-2 border-l-2 border-white/10 pl-4">
+                        {getDropdownContent(link.key).map((item) => (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            className="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors"
+                            onClick={() => {
+                              setActiveDropdown(null);
+                              setIsMenuOpen(false);
+                            }}
+                          >
+                            <div className="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center">
+                              <span className="text-accent font-bold text-xs">
+                                {item.label.charAt(0)}
+                              </span>
+                            </div>
+                            <div>
+                              <span className="block text-white font-medium">
+                                {item.label}
+                              </span>
+                              <span className="block text-xs text-gray-400">
+                                {item.description}
+                              </span>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <Link
+                    href={link.href}
+                    className="block px-4 py-3 hover:bg-white/5 rounded-lg transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                )}
+              </div>
             ))}
             <div className="pt-4 border-t border-white/10 space-y-3">
               <a
