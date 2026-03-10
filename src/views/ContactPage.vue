@@ -87,8 +87,16 @@
           <!-- Map -->
           <div class="animate__animated animate__fadeInRight">
             <h2 class="text-2xl font-bold mb-6">Konum</h2>
-            <div class="bg-gray-200 rounded-xl h-96 flex items-center justify-center">
-              <p class="text-gray-500">Harita yüklenecek</p>
+            <div class="rounded-xl overflow-hidden h-96">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3019.8437!2d29.4346!3d40.7923!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14caded5e5b5a5a5%3A0x5a5a5a5a5a5a5a5a!2sK%C3%B6%C5%9Fkl%C3%BC%C3%A7e%C5%9Fme%20Mah.%2C%20Yeni%20Ba%C4%9Fdat%20Cad.%20No%3A293%2FB%2C%20Gebze%2FKocaeli!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str"
+                width="100%"
+                height="100%"
+                style="border:0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
             </div>
           </div>
         </div>
