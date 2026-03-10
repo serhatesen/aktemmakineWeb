@@ -146,9 +146,10 @@ useHead({
           email: 'satis@aktemmakine.com',
           address: {
             '@type': 'PostalAddress',
-            addressCountry: 'TR',
-            addressRegion: 'Kocaeli',
+            streetAddress: 'Köşklüçeşme Mah., Yeni Bağdat Cad. No: 293/B',
             addressLocality: 'Gebze',
+            addressRegion: 'Kocaeli',
+            addressCountry: 'TR',
           },
         },
       }),
