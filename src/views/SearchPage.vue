@@ -160,10 +160,10 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Endüstriyel temizlik makineleri arasında arama yapın. Marka, kategori veya ürün adına göre filtreleyin. Viper, Nilfisk, Rottest ve Smart ürünleri.',
+      content: 'Endüstriyel ve ev tipi temizlik makineleri arasında arama yapın. Ev tipi (220V) ve endüstri tipi (380V) ürünleri filtreleyin.',
     },
     { property: 'og:title', content: 'Ürün Ara - Aktem Makine' },
-    { property: 'og:description', content: 'Endüstriyel temizlik makineleri arasında arama yapın.' },
+    { property: 'og:description', content: 'Endüstriyel ve ev tipi temizlik makineleri arasında arama yapın.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: 'https://aktemmakine.com/arama' },
   ],
