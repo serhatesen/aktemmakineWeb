@@ -1,0 +1,22 @@
+# Robots.txt for Aktem Makine
+# https://aktemmakine.com
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://aktemmakine.com/sitemap.xml
+
+# Disallow admin or private areas (if any)
+Disallow: /api/
+Disallow: /admin/
+
+# Allow all search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yandex
+Allow: /

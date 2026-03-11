@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -rf node_modules package-lock.json && npm install 2>&1 | tail -20)",
+      "Bash(npm run build 2>&1 | head -50)",
+      "Bash(npm run build 2>&1)",
+      "Bash(timeout 5 npm run dev 2>&1 || true)",
+      "Bash(npm install @unhead/vue)",
+      "Bash(docker compose up --build -d)",
+      "Bash(docker rm -f aktemmakine 2>/dev/null; docker compose up -d)",
+      "Bash(lsof -i :3000 -i :3001 2>/dev/null | head -10)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080)",
+      "Bash(lsof -ti :3000 | xargs kill -9 2>/dev/null; echo \"Port 3000 cleared\")",
+      "Bash(docker compose down && docker compose up -d)",
+      "Bash(docker ps | grep aktemmakine && curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(curl -s http://localhost:3000 | head -30)",
+      "Bash(npm show @unhead/vue versions --json | tail -10)",
+      "Bash(docker compose down && docker compose up --build -d)",
+      "Bash(docker ps && curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(npm uninstall @unhead/vue && npm install @unhead/vue@1.11.14)",
+      "Bash(docker compose down && docker compose up --build -d 2>&1 | tail -20)",
+      "Bash(curl -s http://localhost:3000 | head -5 && echo \"---\" && docker ps | grep aktemmakine)",
+      "Bash(curl -s http://localhost:3000/blog)",
+      "Bash(docker compose down && docker compose up --build -d 2>&1 | tail -10)",
+      "Bash(docker compose down && docker compose up --build -d 2>&1 | tail -5)",
+      "Bash(docker compose down && docker compose up --build -d 2>&1 | grep -E \"\\(built|Started|Error\\)\")",
+      "Bash(docker exec aktemmakine ls -la /usr/share/nginx/html/images/blog/ 2>/dev/null | head -10)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} %{size_download}\" http://localhost:3000/images/blog/endustriyel-temizleme-makinesi.jpg)",
+      "Bash(docker-compose up --build -d 2>&1)",
+      "Bash(docker-compose down && docker-compose up --build -d 2>&1)",
+      "Bash(git add:*)",
+      "Bash(docker-compose down:*)",
+      "Bash(docker-compose up:*)",
+      "Bash(gh auth:*)"
+    ]
+  }
+}

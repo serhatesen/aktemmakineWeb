@@ -1,0 +1,172 @@
+<template>
+  <div class="min-h-screen bg-background">
+    <!-- Hero -->
+    <section class="bg-gradient-to-r from-secondary to-primary text-white py-16">
+      <div class="container-custom">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4 animate__animated animate__fadeInUp">
+          Ürünlerimiz
+        </h1>
+        <p class="text-xl text-white/90 animate__animated animate__fadeInUp animate__delay-200ms">
+          Profesyonel endüstriyel temizlik makineleri
+        </p>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="bg-white shadow-sm sticky top-16 z-40">
+      <div class="container-custom py-4">
+        <div class="flex flex-wrap gap-4 items-center">
+          <div>
+            <label class="text-sm text-gray-600 mr-2">Marka:</label>
+            <select
+              v-model="selectedBrand"
+              class="border rounded-lg px-3 py-2 text-sm"
+            >
+              <option value="">Tümü</option>
+              <option v-for="brand in brands" :key="brand.id" :value="brand.id">
+                {{ brand.name }}
+              </option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm text-gray-600 mr-2">Kategori:</label>
+            <select
+              v-model="selectedCategory"
+              class="border rounded-lg px-3 py-2 text-sm"
+            >
+              <option value="">Tümü</option>
+              <option v-for="cat in categories" :key="cat.value" :value="cat.value">
+                {{ cat.label }}
+              </option>
+            </select>
+          </div>
+          <div class="ml-auto">
+            <input
+              v-model="searchQuery"
+              type="text"
+              placeholder="Ürün ara..."
+              class="border rounded-lg px-3 py-2 text-sm w-64"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-12">
+      <div class="container-custom">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <router-link
+            v-for="product in filteredProducts"
+            :key="product.id"
+            :to="`/urun/${product.slug}`"
+            class="card group animate__animated animate__fadeIn"
+          >
+            <div class="relative h-48 bg-gray-100">
+              <img
+                v-if="product.images[0]"
+                :src="product.images[0]"
+                :alt="product.name"
+                class="w-full h-full object-contain p-4"
+                @error="handleImageError"
+              />
+              <div v-else class="absolute inset-0 flex items-center justify-center text-gray-400">
+                <span class="text-sm">Ürün Görseli</span>
+              </div>
+              <div class="absolute top-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded uppercase">
+                {{ product.brand }}
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="font-semibold text-lg mb-1 group-hover:text-primary transition-colors">
+                {{ product.name }}
+              </h3>
+              <p class="text-gray-600 text-sm line-clamp-2">
+                {{ product.shortDescription }}
+              </p>
+            </div>
+          </router-link>
+        </div>
+
+        <div v-if="filteredProducts.length === 0" class="text-center py-12 text-gray-500">
+          Ürün bulunamadı.
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import { useHead } from '@unhead/vue'
+import { useRoute } from 'vue-router'
+import { products } from '@/data/products'
+import { brands } from '@/data/brands'
+
+// SEO
+useHead({
+  title: 'Ürünler - Endüstriyel Temizlik Makineleri | Aktem Makine',
+  meta: [
+    {
+      name: 'description',
+      content: 'Viper, Nilfisk, Rottest, Smart markalarının endüstriyel temizlik makineleri. Zemin temizleme, vakum, süpürücü, yıkama, halı yıkama ve cila makineleri. İncele ve teklif al.',
+    },
+    {
+      name: 'keywords',
+      content: 'temizlik makinesi, endüstriyel temizlik ekipmanları, zemin makinesi, vakum, süpürücü, yıkama makinesi, halı yıkama, cila makinesi',
+    },
+    { property: 'og:title', content: 'Ürünler - Endüstriyel Temizlik Makineleri' },
+    { property: 'og:description', content: 'Viper, Nilfisk, Rottest, Smart markalarının endüstriyel temizlik makineleri.' },
+    { property: 'og:type', content: 'website' },
+    { property: 'og:url', content: 'https://aktemmakine.com/urun' },
+    { name: 'twitter:title', content: 'Ürünler - Endüstriyel Temizlik Makineleri' },
+    { name: 'twitter:description', content: 'Profesyonel temizlik makineleri ve ekipmanları.' },
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://aktemmakine.com/urun' },
+  ],
+})
+
+const route = useRoute()
+
+const selectedBrand = ref((route.query.marka as string) || '')
+const selectedCategory = ref((route.query.kategori as string) || '')
+const searchQuery = ref('')
+
+const categories = [
+  { value: 'zemin-temizleme', label: 'Zemin Temizleme' },
+  { value: 'vakum', label: 'Vakum' },
+  { value: 'supurucu', label: 'Süpürücü' },
+  { value: 'yikama', label: 'Yıkama' },
+  { value: 'hali-yikama', label: 'Halı Yıkama' },
+  { value: 'cilalama', label: 'Cilalama' },
+  { value: 'kompresor', label: 'Kompresör' },
+]
+
+const filteredProducts = computed(() => {
+  return products.filter(p => {
+    if (selectedBrand.value && p.brand !== selectedBrand.value) return false
+    if (selectedCategory.value && p.category !== selectedCategory.value) return false
+    if (searchQuery.value) {
+      const query = searchQuery.value.toLowerCase()
+      return p.name.toLowerCase().includes(query) ||
+             p.shortDescription.toLowerCase().includes(query)
+    }
+    return true
+  })
+})
+
+const handleImageError = (e: Event) => {
+  const target = e.target as HTMLImageElement
+  target.style.display = 'none'
+}
+</script>
+
+<style scoped>
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+</style>

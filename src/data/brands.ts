@@ -1,4 +1,4 @@
-import { Brand } from '@/types';
+import type { Brand } from '@/types'
 
 export const brands: Brand[] = [
   {
@@ -14,12 +14,6 @@ export const brands: Brand[] = [
     description: 'Endüstriyel temizlik ekipmanları ve vakum makineleri',
   },
   {
-    id: 'karcher',
-    name: 'Karcher',
-    slug: 'karcher',
-    description: 'Dünya lideri temizlik teknolojisi ve yüksek basınçlı yıkama sistemleri',
-  },
-  {
     id: 'rottest',
     name: 'Rottest',
     slug: 'rottest',
@@ -29,16 +23,16 @@ export const brands: Brand[] = [
     id: 'smart',
     name: 'Smart',
     slug: 'smart',
-    description: 'Innovatif temizlik çözümleri ve endüstriyel ekipmanlar',
+    description: 'İnovatif temizlik çözümleri ve endüstriyel ekipmanlar',
   },
   {
-    id: 'orka',
-    name: 'Orka',
-    slug: 'orka',
-    description: 'Flexi itmeli zemin temizleme makinesi - sarı tasarım',
+    id: 'karcher',
+    name: 'Karcher',
+    slug: 'karcher',
+    description: 'Dünya lideri temizlik teknolojisi',
   },
-];
+]
 
 export function getBrandBySlug(slug: string): Brand | undefined {
-  return brands.find((b) => b.slug === slug);
+  return brands.find((b) => b.slug === slug)
 }

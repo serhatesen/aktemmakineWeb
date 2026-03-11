@@ -61,7 +61,8 @@
                 </div>
                 <div>
                   <h3 class="font-bold">Çalışma Saatleri</h3>
-                  <p class="text-gray-600">Pazartesi - Cumartesi: 08:00 - 18:00</p>
+                  <p class="text-gray-600">Pazartesi - Cumartesi: 09:00 - 18:30</p>
+                  <p class="text-gray-600">Pazar: Kapalı</p>
                 </div>
               </div>
             </div>
@@ -93,7 +94,7 @@
                 width="100%"
                 height="100%"
                 style="border:0"
-                allowfullscreen=""
+                allowfullscreen
                 loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"
               ></iframe>
