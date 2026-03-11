@@ -28,6 +28,34 @@
             />
           </div>
 
+          <!-- Product Type Filter -->
+          <div class="flex gap-2">
+            <button
+              @click="toggleProductType('ev')"
+              :class="[
+                'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
+                selectedProductType === 'ev'
+                  ? 'bg-primary text-white shadow-md'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ]"
+            >
+              <Home :size="16" />
+              Ev Tipi
+            </button>
+            <button
+              @click="toggleProductType('endustri')"
+              :class="[
+                'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
+                selectedProductType === 'endustri'
+                  ? 'bg-primary text-white shadow-md'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ]"
+            >
+              <Factory :size="16" />
+              Endüstri Tipi
+            </button>
+          </div>
+
           <!-- Brand Filter -->
           <div>
             <label class="text-sm text-gray-600 mr-2">Marka:</label>
@@ -122,7 +150,7 @@
 import { ref, computed, watch } from 'vue'
 import { useHead } from '@unhead/vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Search } from 'lucide-vue-next'
+import { Search, Home, Factory } from 'lucide-vue-next'
 import { products } from '@/data/products'
 import { brands } from '@/data/brands'
 
@@ -214,6 +242,15 @@ const clearFilters = () => {
   selectedCategory.value = ''
   selectedProductType.value = ''
   router.replace('/arama')
+}
+
+const toggleProductType = (type: 'ev' | 'endustri') => {
+  if (selectedProductType.value === type) {
+    selectedProductType.value = ''
+  } else {
+    selectedProductType.value = type
+  }
+  applyFilters()
 }
 
 const handleImageError = (e: Event) => {
