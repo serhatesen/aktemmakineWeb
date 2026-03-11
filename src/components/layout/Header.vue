@@ -245,6 +245,34 @@
             <option value="kompresor">Kompresör</option>
           </select>
 
+          <!-- Product Type Toggle -->
+          <div class="flex gap-1">
+            <button
+              @click="toggleProductType('ev')"
+              :class="[
+                'px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1',
+                searchProductType === 'ev'
+                  ? 'bg-primary text-white'
+                  : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-300'
+              ]"
+            >
+              <Home :size="14" />
+              <span class="hidden sm:inline">Ev Tipi</span>
+            </button>
+            <button
+              @click="toggleProductType('endustri')"
+              :class="[
+                'px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1',
+                searchProductType === 'endustri'
+                  ? 'bg-primary text-white'
+                  : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-300'
+              ]"
+            >
+              <Factory :size="14" />
+              <span class="hidden sm:inline">Endüstri</span>
+            </button>
+          </div>
+
           <!-- Search Button -->
           <button
             @click="handleSearch"
@@ -291,6 +319,33 @@
               <option value="hali-yikama">Halı Yıkama</option>
               <option value="cilalama">Cilalama</option>
             </select>
+          </div>
+          <!-- Mobile Product Type Toggle -->
+          <div class="flex gap-2 mt-2">
+            <button
+              @click="toggleProductType('ev')"
+              :class="[
+                'flex-1 px-3 py-2 rounded text-sm font-medium transition-all flex items-center justify-center gap-1',
+                searchProductType === 'ev'
+                  ? 'bg-accent text-white'
+                  : 'bg-white/10 text-white border border-white/20'
+              ]"
+            >
+              <Home :size="14" />
+              Ev Tipi
+            </button>
+            <button
+              @click="toggleProductType('endustri')"
+              :class="[
+                'flex-1 px-3 py-2 rounded text-sm font-medium transition-all flex items-center justify-center gap-1',
+                searchProductType === 'endustri'
+                  ? 'bg-accent text-white'
+                  : 'bg-white/10 text-white border border-white/20'
+              ]"
+            >
+              <Factory :size="14" />
+              Endüstri
+            </button>
           </div>
           <button
             @click="handleSearch"
@@ -442,7 +497,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { Menu, X, Phone, ChevronDown, Search } from 'lucide-vue-next'
+import { Menu, X, Phone, ChevronDown, Search, Home, Factory } from 'lucide-vue-next'
 
 const router = useRouter()
 
@@ -454,6 +509,7 @@ const mobileDropdown = ref<string | null>(null)
 const searchQuery = ref('')
 const searchBrand = ref('')
 const searchCategory = ref('')
+const searchProductType = ref<'ev' | 'endustri' | ''>('')
 
 const brands = [
   { href: '/marka/viper', label: 'Viper', slug: 'viper', logo: 'https://www.endustriyeltemizlikmakinalari.org/wp-content/uploads/viper-logo.png' },
@@ -487,10 +543,19 @@ const handleSearch = () => {
   if (searchQuery.value) params.set('q', searchQuery.value)
   if (searchBrand.value) params.set('marka', searchBrand.value)
   if (searchCategory.value) params.set('kategori', searchCategory.value)
+  if (searchProductType.value) params.set('tip', searchProductType.value)
 
   const queryString = params.toString()
   router.push(`/arama${queryString ? '?' + queryString : ''}`)
 
   isMenuOpen.value = false
+}
+
+const toggleProductType = (type: 'ev' | 'endustri') => {
+  if (searchProductType.value === type) {
+    searchProductType.value = ''
+  } else {
+    searchProductType.value = type
+  }
 }
 </script>
