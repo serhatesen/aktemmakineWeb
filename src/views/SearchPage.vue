@@ -150,6 +150,7 @@ const router = useRouter()
 const searchQuery = ref('')
 const selectedBrand = ref('')
 const selectedCategory = ref('')
+const selectedProductType = ref<'ev' | 'endustri' | ''>('')
 
 const categories = [
   { value: 'zemin-temizleme', label: 'Zemin Temizleme' },
@@ -166,21 +167,24 @@ const readQueryParams = () => {
   const q = route.query.q as string
   const marka = route.query.marka as string
   const kategori = route.query.kategori as string
+  const tip = route.query.tip as 'ev' | 'endustri' | ''
 
   searchQuery.value = q || ''
   selectedBrand.value = marka || ''
   selectedCategory.value = kategori || ''
+  selectedProductType.value = tip || ''
 }
 
 // Route değişikliklerini izle
 watch(() => route.query, readQueryParams, { immediate: true })
 
 const hasFilters = computed(() => {
-  return searchQuery.value || selectedBrand.value || selectedCategory.value
+  return searchQuery.value || selectedBrand.value || selectedCategory.value || selectedProductType.value
 })
 
 const filteredProducts = computed(() => {
   return products.filter(p => {
+    if (selectedProductType.value && p.productType !== selectedProductType.value) return false
     if (selectedBrand.value && p.brand !== selectedBrand.value) return false
     if (selectedCategory.value && p.category !== selectedCategory.value) return false
     if (searchQuery.value) {
@@ -198,6 +202,7 @@ const applyFilters = () => {
   if (searchQuery.value) params.set('q', searchQuery.value)
   if (selectedBrand.value) params.set('marka', selectedBrand.value)
   if (selectedCategory.value) params.set('kategori', selectedCategory.value)
+  if (selectedProductType.value) params.set('tip', selectedProductType.value)
 
   const queryString = params.toString()
   router.replace(`/arama${queryString ? '?' + queryString : ''}`)
@@ -207,6 +212,7 @@ const clearFilters = () => {
   searchQuery.value = ''
   selectedBrand.value = ''
   selectedCategory.value = ''
+  selectedProductType.value = ''
   router.replace('/arama')
 }
 
