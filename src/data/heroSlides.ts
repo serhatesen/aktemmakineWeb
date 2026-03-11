@@ -1,3 +1,5 @@
+//Design & Development: Serhat Esen - serhatesen.com
+
 import type { HeroSlide } from '@/types'
 
 export const heroSlides: HeroSlide[] = [

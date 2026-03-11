@@ -1,3 +1,6 @@
+//Design & Development: Serhat Esen - serhatesen.com
+
+
 import type { BlogPost } from '@/types'
 
 export const blogPosts: BlogPost[] = [

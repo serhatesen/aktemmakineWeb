@@ -83,7 +83,10 @@
       <!-- Bottom -->
       <div class="mt-12 pt-8 border-t border-white/10">
         <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-          <p>© {{ new Date().getFullYear() }} Aktem Makine. Tüm hakları saklıdır.</p>
+          <div class="text-center md:text-left">
+            <p>© {{ new Date().getFullYear() }} Aktem Makine. Tüm hakları saklıdır.</p>
+            <p class="text-xs mt-1 text-gray-500">Designed & Developed by <span class="text-gray-400">Serhat ESEN</span></p>
+          </div>
           <div class="flex gap-6">
             <router-link to="/iletisim" class="hover:text-accent transition-colors">
               İletişim

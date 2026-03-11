@@ -1,3 +1,5 @@
+<!-- Design & Development: Serhat Esen, serhatesen.com  -->
+
 <template>
   <div class="min-h-screen flex flex-col">
     <Header />

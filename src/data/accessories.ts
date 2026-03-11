@@ -1,3 +1,5 @@
+//Design & Development: Serhat Esen - serhatesen.com
+
 import type { Accessory } from '@/types'
 
 export const accessories: Accessory[] = [

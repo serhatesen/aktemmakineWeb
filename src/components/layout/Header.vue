@@ -245,33 +245,15 @@
             <option value="kompresor">Kompresör</option>
           </select>
 
-          <!-- Product Type Toggle -->
-          <div class="flex gap-1">
-            <button
-              @click="toggleProductType('ev')"
-              :class="[
-                'px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1',
-                searchProductType === 'ev'
-                  ? 'bg-primary text-white'
-                  : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-300'
-              ]"
-            >
-              <Home :size="14" />
-              <span class="hidden sm:inline">Ev Tipi</span>
-            </button>
-            <button
-              @click="toggleProductType('endustri')"
-              :class="[
-                'px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1',
-                searchProductType === 'endustri'
-                  ? 'bg-primary text-white'
-                  : 'bg-white text-gray-700 hover:bg-gray-50 border border-gray-300'
-              ]"
-            >
-              <Factory :size="14" />
-              <span class="hidden sm:inline">Endüstri</span>
-            </button>
-          </div>
+          <!-- Type Select -->
+          <select
+            v-model="searchProductType"
+            class="border border-gray-300 rounded-lg px-4 py-2 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary min-w-32"
+          >
+            <option value="">Tüm Tipler</option>
+            <option value="ev">Ev Tipi (220V)</option>
+            <option value="endustri">Endüstri (380V)</option>
+          </select>
 
           <!-- Search Button -->
           <button
@@ -320,33 +302,14 @@
               <option value="cilalama">Cilalama</option>
             </select>
           </div>
-          <!-- Mobile Product Type Toggle -->
-          <div class="flex gap-2 mt-2">
-            <button
-              @click="toggleProductType('ev')"
-              :class="[
-                'flex-1 px-3 py-2 rounded text-sm font-medium transition-all flex items-center justify-center gap-1',
-                searchProductType === 'ev'
-                  ? 'bg-accent text-white'
-                  : 'bg-white/10 text-white border border-white/20'
-              ]"
-            >
-              <Home :size="14" />
-              Ev Tipi
-            </button>
-            <button
-              @click="toggleProductType('endustri')"
-              :class="[
-                'flex-1 px-3 py-2 rounded text-sm font-medium transition-all flex items-center justify-center gap-1',
-                searchProductType === 'endustri'
-                  ? 'bg-accent text-white'
-                  : 'bg-white/10 text-white border border-white/20'
-              ]"
-            >
-              <Factory :size="14" />
-              Endüstri
-            </button>
-          </div>
+          <select
+            v-model="searchProductType"
+            class="w-full mt-2 bg-white/10 border border-white/20 rounded px-2 py-1 text-white text-sm"
+          >
+            <option value="">Tüm Tipler</option>
+            <option value="ev">Ev Tipi (220V)</option>
+            <option value="endustri">Endüstri (380V)</option>
+          </select>
           <button
             @click="handleSearch"
             class="w-full mt-2 bg-accent hover:bg-teal-600 text-white py-2 rounded font-medium text-sm"
@@ -497,7 +460,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { Menu, X, Phone, ChevronDown, Search, Home, Factory } from 'lucide-vue-next'
+import { Menu, X, Phone, ChevronDown, Search } from 'lucide-vue-next'
 
 const router = useRouter()
 
@@ -549,13 +512,5 @@ const handleSearch = () => {
   router.push(`/arama${queryString ? '?' + queryString : ''}`)
 
   isMenuOpen.value = false
-}
-
-const toggleProductType = (type: 'ev' | 'endustri') => {
-  if (searchProductType.value === type) {
-    searchProductType.value = ''
-  } else {
-    searchProductType.value = type
-  }
 }
 </script>

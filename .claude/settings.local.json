@@ -31,7 +31,13 @@
       "Bash(git add:*)",
       "Bash(docker-compose down:*)",
       "Bash(docker-compose up:*)",
-      "Bash(gh auth:*)"
+      "Bash(gh auth:*)",
+      "Bash(git commit:*)",
+      "Bash(git remote:*)",
+      "Bash(git push:*)",
+      "Bash(grep \"productType: 'ev'\" /Users/esen/Yazılım/aktemmakine/src/data/products.ts | wc -l && grep \"productType: 'endustri'\" /Users/esen/Yazılım/aktemmakine/src/data/products.ts | wc -l)",
+      "Bash(docker compose:*)",
+      "Bash(npm run:*)"
     ]
   }
 }

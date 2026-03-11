@@ -1,3 +1,5 @@
+//Design & Development: Serhat Esen - serhatesen.com
+
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import { createHead } from '@unhead/vue'

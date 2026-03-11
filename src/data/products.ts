@@ -1,3 +1,5 @@
+//Design & Development: Serhat Esen - serhatesen.com
+
 import type { Product } from '@/types'
 
 export const products: Product[] = [

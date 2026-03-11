@@ -1,3 +1,6 @@
+
+//Design & Development: Serhat Esen - serhatesen.com
+
 import { createRouter, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
 
