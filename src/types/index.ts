@@ -1,3 +1,5 @@
+export type ProductType = 'ev' | 'endustri'
+
 export type BrandSlug = 'viper' | 'nilfisk' | 'karcher' | 'rottest' | 'smart'
 
 export type CategorySlug =
@@ -35,6 +37,7 @@ export interface Product {
   specifications: Record<string, string>
   usageAreas: string[]
   images: string[]
+  productType: ProductType
   featured: boolean
   relatedProducts: string[]
 }
