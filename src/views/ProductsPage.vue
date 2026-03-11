@@ -16,6 +16,34 @@
     <section class="bg-white shadow-sm sticky top-16 z-40">
       <div class="container-custom py-4">
         <div class="flex flex-wrap gap-4 items-center">
+          <!-- Product Type Filter -->
+          <div class="flex gap-2">
+            <button
+              @click="toggleProductType('ev')"
+              :class="[
+                'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
+                selectedProductType === 'ev'
+                  ? 'bg-primary text-white shadow-md'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ]"
+            >
+              <Home :size="16" />
+              Ev Tipi
+            </button>
+            <button
+              @click="toggleProductType('endustri')"
+              :class="[
+                'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
+                selectedProductType === 'endustri'
+                  ? 'bg-primary text-white shadow-md'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ]"
+            >
+              <Factory :size="16" />
+              Endüstri Tipi
+            </button>
+          </div>
+
           <div>
             <label class="text-sm text-gray-600 mr-2">Marka:</label>
             <select
@@ -100,6 +128,7 @@
 import { ref, computed } from 'vue'
 import { useHead } from '@unhead/vue'
 import { useRoute } from 'vue-router'
+import { Home, Factory } from 'lucide-vue-next'
 import { products } from '@/data/products'
 import { brands } from '@/data/brands'
 
@@ -131,6 +160,7 @@ const route = useRoute()
 
 const selectedBrand = ref((route.query.marka as string) || '')
 const selectedCategory = ref((route.query.kategori as string) || '')
+const selectedProductType = ref<'ev' | 'endustri' | ''>((route.query.tip as 'ev' | 'endustri' | '') || '')
 const searchQuery = ref('')
 
 const categories = [
@@ -145,6 +175,7 @@ const categories = [
 
 const filteredProducts = computed(() => {
   return products.filter(p => {
+    if (selectedProductType.value && p.productType !== selectedProductType.value) return false
     if (selectedBrand.value && p.brand !== selectedBrand.value) return false
     if (selectedCategory.value && p.category !== selectedCategory.value) return false
     if (searchQuery.value) {
@@ -155,6 +186,14 @@ const filteredProducts = computed(() => {
     return true
   })
 })
+
+const toggleProductType = (type: 'ev' | 'endustri') => {
+  if (selectedProductType.value === type) {
+    selectedProductType.value = ''
+  } else {
+    selectedProductType.value = type
+  }
+}
 
 const handleImageError = (e: Event) => {
   const target = e.target as HTMLImageElement

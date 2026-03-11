@@ -84,6 +84,33 @@
           <p class="section-subtitle">
             En popüler ve en çok tercih edilen endüstriyel temizlik makineleri
           </p>
+          <!-- Product Type Filter -->
+          <div class="flex justify-center gap-2 mt-6">
+            <button
+              @click="toggleProductType('ev')"
+              :class="[
+                'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
+                selectedProductType === 'ev'
+                  ? 'bg-primary text-white shadow-md'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ]"
+            >
+              <Home :size="16" />
+              Ev Tipi
+            </button>
+            <button
+              @click="toggleProductType('endustri')"
+              :class="[
+                'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
+                selectedProductType === 'endustri'
+                  ? 'bg-primary text-white shadow-md'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ]"
+            >
+              <Factory :size="16" />
+              Endüstri Tipi
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -196,11 +223,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useHead } from '@unhead/vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay, Pagination, Navigation } from 'swiper/modules'
-import { ArrowRight, Sparkles, Truck, Wrench } from 'lucide-vue-next'
+import { ArrowRight, Sparkles, Truck, Wrench, Home, Factory } from 'lucide-vue-next'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
@@ -233,7 +260,23 @@ useHead({
   ],
 })
 
-const featuredProducts = computed(() => products.filter(p => p.featured).slice(0, 8))
+const selectedProductType = ref<'ev' | 'endustri' | ''>('')
+
+const featuredProducts = computed(() => {
+  let filtered = products.filter(p => p.featured)
+  if (selectedProductType.value) {
+    filtered = filtered.filter(p => p.productType === selectedProductType.value)
+  }
+  return filtered.slice(0, 8)
+})
+
+const toggleProductType = (type: 'ev' | 'endustri') => {
+  if (selectedProductType.value === type) {
+    selectedProductType.value = ''
+  } else {
+    selectedProductType.value = type
+  }
+}
 
 const features = [
   {
