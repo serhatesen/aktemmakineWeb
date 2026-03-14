@@ -1,3 +1,4 @@
+<!-- Design & Development: Serhat Esen, serhatesen.com  -->
 <template>
   <div class="min-h-screen bg-background">
     <!-- Hero -->
@@ -11,7 +12,7 @@
         </p>
       </div>
     </section>
-
+    
     <!-- Search & Filters -->
     <section class="bg-white shadow-sm sticky top-16 z-40">
       <div class="container-custom py-4">
@@ -28,31 +29,43 @@
             />
           </div>
 
-          <!-- Product Type Filter -->
+          <!-- Usage Area Filter -->
           <div class="flex gap-2">
             <button
-              @click="toggleProductType('ev')"
+              @click="toggleUsageArea('ev')"
               :class="[
                 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
-                selectedProductType === 'ev'
+                selectedUsageArea === 'ev'
                   ? 'bg-primary text-white shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               ]"
             >
               <Home :size="16" />
-              Ev Tipi
+              Ev
             </button>
             <button
-              @click="toggleProductType('endustri')"
+              @click="toggleUsageArea('ticari')"
               :class="[
                 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
-                selectedProductType === 'endustri'
+                selectedUsageArea === 'ticari'
+                  ? 'bg-primary text-white shadow-md'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ]"
+            >
+              <Building2 :size="16" />
+              Ticari
+            </button>
+            <button
+              @click="toggleUsageArea('sanayi')"
+              :class="[
+                'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
+                selectedUsageArea === 'sanayi'
                   ? 'bg-primary text-white shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               ]"
             >
               <Factory :size="16" />
-              Endüstri Tipi
+              Sanayi
             </button>
           </div>
 
@@ -150,7 +163,7 @@
 import { ref, computed, watch } from 'vue'
 import { useHead } from '@unhead/vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Search, Home, Factory } from 'lucide-vue-next'
+import { Search, Home, Building2, Factory } from 'lucide-vue-next'
 import { products } from '@/data/products'
 import { brands } from '@/data/brands'
 
@@ -160,10 +173,10 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Endüstriyel ve ev tipi temizlik makineleri arasında arama yapın. Ev tipi (220V) ve endüstri tipi (380V) ürünleri filtreleyin.',
+      content: 'Sanayi ve ev tipi temizlik makineleri arasında arama yapın. Ev tipi (220V) ve sanayi tipi (380V) ürünleri filtreleyin.',
     },
     { property: 'og:title', content: 'Ürün Ara - Aktem Makine' },
-    { property: 'og:description', content: 'Endüstriyel ve ev tipi temizlik makineleri arasında arama yapın.' },
+    { property: 'og:description', content: 'Sanayi ve ev tipi temizlik makineleri arasında arama yapın.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: 'https://aktemmakine.com/arama' },
   ],
@@ -178,7 +191,7 @@ const router = useRouter()
 const searchQuery = ref('')
 const selectedBrand = ref('')
 const selectedCategory = ref('')
-const selectedProductType = ref<'ev' | 'endustri' | ''>('')
+const selectedUsageArea = ref<'ev' | 'ticari' | 'sanayi' | ''>('')
 
 const categories = [
   { value: 'zemin-temizleme', label: 'Zemin Temizleme' },
@@ -195,24 +208,24 @@ const readQueryParams = () => {
   const q = route.query.q as string
   const marka = route.query.marka as string
   const kategori = route.query.kategori as string
-  const tip = route.query.tip as 'ev' | 'endustri' | ''
+  const tip = route.query.kullanim as 'ev' | 'ticari' | 'sanayi' | ''
 
   searchQuery.value = q || ''
   selectedBrand.value = marka || ''
   selectedCategory.value = kategori || ''
-  selectedProductType.value = tip || ''
+  selectedUsageArea.value = tip || ''
 }
 
 // Route değişikliklerini izle
 watch(() => route.query, readQueryParams, { immediate: true })
 
 const hasFilters = computed(() => {
-  return searchQuery.value || selectedBrand.value || selectedCategory.value || selectedProductType.value
+  return searchQuery.value || selectedBrand.value || selectedCategory.value || selectedUsageArea.value
 })
 
 const filteredProducts = computed(() => {
   return products.filter(p => {
-    if (selectedProductType.value && p.productType !== selectedProductType.value) return false
+    if (selectedUsageArea.value && p.usageArea !== selectedUsageArea.value) return false
     if (selectedBrand.value && p.brand !== selectedBrand.value) return false
     if (selectedCategory.value && p.category !== selectedCategory.value) return false
     if (searchQuery.value) {
@@ -230,7 +243,7 @@ const applyFilters = () => {
   if (searchQuery.value) params.set('q', searchQuery.value)
   if (selectedBrand.value) params.set('marka', selectedBrand.value)
   if (selectedCategory.value) params.set('kategori', selectedCategory.value)
-  if (selectedProductType.value) params.set('tip', selectedProductType.value)
+  if (selectedUsageArea.value) params.set('kullanim', selectedUsageArea.value)
 
   const queryString = params.toString()
   router.replace(`/arama${queryString ? '?' + queryString : ''}`)
@@ -240,15 +253,15 @@ const clearFilters = () => {
   searchQuery.value = ''
   selectedBrand.value = ''
   selectedCategory.value = ''
-  selectedProductType.value = ''
+  selectedUsageArea.value = ''
   router.replace('/arama')
 }
 
-const toggleProductType = (type: 'ev' | 'endustri') => {
-  if (selectedProductType.value === type) {
-    selectedProductType.value = ''
+const toggleUsageArea = (area: 'ev' | 'ticari' | 'sanayi') => {
+  if (selectedUsageArea.value === area) {
+    selectedUsageArea.value = ''
   } else {
-    selectedProductType.value = type
+    selectedUsageArea.value = area
   }
   applyFilters()
 }
