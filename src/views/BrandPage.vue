@@ -1,3 +1,4 @@
+<!-- Design & Development: Serhat Esen, serhatesen.com  -->
 <template>
   <div class="min-h-screen bg-background">
     <!-- Hero -->
@@ -11,7 +12,7 @@
         </p>
       </div>
     </section>
-
+    
     <!-- Karcher Coming Soon -->
     <section v-if="brand?.slug === 'karcher'" class="py-20">
       <div class="container-custom">

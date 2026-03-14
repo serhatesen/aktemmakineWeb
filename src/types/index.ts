@@ -1,6 +1,6 @@
 export type UsageArea = 'ev' | 'ticari' | 'sanayi'
 
-export type BrandSlug = 'viper' | 'nilfisk' | 'karcher' | 'rottest' | 'smart' | 'orka'
+export type BrandSlug = 'viper' | 'nilfisk' | 'karcher' | 'rottest' | 'smart' | 'orka' | 'dop'
 
 export type CategorySlug =
   | 'zemin-temizleme'

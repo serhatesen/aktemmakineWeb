@@ -1,3 +1,4 @@
+<!-- Design & Development: Serhat Esen, serhatesen.com  -->
 <template>
   <div class="min-h-screen bg-background">
     <div class="container-custom py-12">
@@ -5,7 +6,7 @@
         <ArrowLeft :size="18" />
         Blog'a Dön
       </router-link>
-
+      
       <article v-if="post" class="max-w-3xl mx-auto animate__animated animate__fadeIn">
         <div class="bg-white rounded-xl shadow-md overflow-hidden">
           <!-- Featured Image -->

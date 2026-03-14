@@ -1,3 +1,4 @@
+<!-- Design & Development: Serhat Esen, serhatesen.com  -->
 <template>
   <div class="min-h-screen bg-background">
     <div class="container-custom py-12">
@@ -5,7 +6,7 @@
         <ArrowLeft :size="18" />
         Ürünlere Dön
       </router-link>
-
+      
       <div v-if="product" class="grid grid-cols-1 lg:grid-cols-2 gap-12">
         <!-- Product Images -->
         <div class="animate__animated animate__fadeInLeft">

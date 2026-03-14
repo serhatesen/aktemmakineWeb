@@ -1,3 +1,4 @@
+<!-- Design & Development: Serhat Esen, serhatesen.com  -->
 <template>
   <div class="min-h-screen bg-background">
     <!-- Hero -->
@@ -11,7 +12,7 @@
         </p>
       </div>
     </section>
-
+    
     <!-- Benefits -->
     <section class="py-12 bg-white">
       <div class="container-custom">

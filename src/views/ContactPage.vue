@@ -1,3 +1,5 @@
+<!-- Design & Development: Serhat Esen, serhatesen.com  -->
+
 <template>
   <div class="min-h-screen bg-background">
     <!-- Hero -->
@@ -11,7 +13,7 @@
         </p>
       </div>
     </section>
-
+    
     <!-- Content -->
     <section class="py-12">
       <div class="container-custom">
@@ -27,9 +29,8 @@
                 </div>
                 <div>
                   <h3 class="font-bold">Telefon</h3>
-                  <a href="tel:+905016422022" class="text-gray-600 hover:text-primary">
-                    +90 501 642 20 22
-                  </a>
+                  <p class="text-gray-600">Tel: <a href="tel:+902626422022" class="hover:text-primary">0 262 642 20 22</a></p>
+                  <p class="text-gray-600">Cep: <a href="tel:+905016422022" class="hover:text-primary">0501 642 20 22</a></p>
                 </div>
               </div>
 
@@ -39,9 +40,9 @@
                 </div>
                 <div>
                   <h3 class="font-bold">E-posta</h3>
-                  <a href="mailto:satis@aktemmakine.com" class="text-gray-600 hover:text-primary">
-                    satis@aktemmakine.com
-                  </a>
+                  <p class="text-gray-600"><a href="mailto:info@aktemmakine.com" class="hover:text-primary">info@aktemmakine.com</a></p>
+                  <p class="text-gray-600"><a href="mailto:satis@aktemmakine.com" class="hover:text-primary">satis@aktemmakine.com</a></p>
+                  <p class="text-gray-600"><a href="mailto:servis@aktemmakine.com" class="hover:text-primary">servis@aktemmakine.com</a></p>
                 </div>
               </div>
 
@@ -61,7 +62,7 @@
                 </div>
                 <div>
                   <h3 class="font-bold">Çalışma Saatleri</h3>
-                  <p class="text-gray-600">Pazartesi - Cumartesi: 09:00 - 18:30</p>
+                  <p class="text-gray-600">Pazartesi - Cumartesi: 08:30 - 18:00</p>
                   <p class="text-gray-600">Pazar: Kapalı</p>
                 </div>
               </div>
@@ -116,7 +117,7 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Aktem Makine ile iletişime geçin. Telefon: +90 501 642 20 22, E-posta: satis@aktemmakine.com. Gebze, Kocaeli. WhatsApp destek mevcut.',
+      content: 'Aktem Makine ile iletişime geçin. Tel: 0 262 642 20 22, Cep: 0501 642 20 22. E-posta: info@aktemmakine.com, satis@aktemmakine.com, servis@aktemmakine.com. Gebze, Kocaeli.',
     },
     {
       name: 'keywords',
@@ -143,8 +144,8 @@ useHead({
         mainEntity: {
           '@type': 'LocalBusiness',
           name: 'Aktem Makine',
-          telephone: '+905016422022',
-          email: 'satis@aktemmakine.com',
+          telephone: ['+902626422022', '+905016422022'],
+          email: ['info@aktemmakine.com', 'satis@aktemmakine.com', 'servis@aktemmakine.com'],
           address: {
             '@type': 'PostalAddress',
             streetAddress: 'Köşklüçeşme Mah., Yeni Bağdat Cad. No: 293/B',

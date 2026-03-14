@@ -1,3 +1,4 @@
+<!-- Design & Development: Serhat Esen, serhatesen.com  -->
 <template>
   <footer class="bg-secondary text-white">
     <div class="container-custom py-12">
@@ -25,7 +26,7 @@
             </a>
           </div>
         </div>
-
+        
         <!-- Products -->
         <div>
           <h3 class="text-lg font-bold mb-4">Ürünler</h3>
@@ -62,11 +63,18 @@
           <ul class="space-y-3 text-sm text-gray-300">
             <li class="flex items-start gap-3">
               <Phone :size="18" class="text-accent mt-0.5 flex-shrink-0" />
-              <span>+90 501 642 20 22</span>
+              <div>
+                <p>Tel: 0 262 642 20 22</p>
+                <p>Cep: 0501 642 20 22</p>
+              </div>
             </li>
             <li class="flex items-start gap-3">
               <Mail :size="18" class="text-accent mt-0.5 flex-shrink-0" />
-              <span>satis@aktemmakine.com</span>
+              <div class="flex flex-col gap-1">
+                <a href="mailto:info@aktemmakine.com" class="hover:text-accent transition-colors">info@aktemmakine.com</a>
+                <a href="mailto:satis@aktemmakine.com" class="hover:text-accent transition-colors">satis@aktemmakine.com</a>
+                <a href="mailto:servis@aktemmakine.com" class="hover:text-accent transition-colors">servis@aktemmakine.com</a>
+              </div>
             </li>
             <li class="flex items-start gap-3">
               <MapPin :size="18" class="text-accent mt-0.5 flex-shrink-0" />
@@ -74,7 +82,7 @@
             </li>
             <li class="flex items-start gap-3">
               <Clock :size="18" class="text-accent mt-0.5 flex-shrink-0" />
-              <span>Pazartesi - Cumartesi: 09:00 - 18:30<br />Pazar: Kapalı</span>
+              <span>Pazartesi - Cumartesi: 08:30 - 18:00<br />Pazar: Kapalı</span>
             </li>
           </ul>
         </div>
@@ -110,6 +118,7 @@ const productLinks = [
   { href: '/marka/nilfisk', label: 'Nilfisk' },
   { href: '/marka/karcher', label: 'Karcher' },
   { href: '/marka/rottest', label: 'Rottest' },
+  { href: '/marka/orka', label: 'Orka' },
 ]
 
 const serviceLinks = [

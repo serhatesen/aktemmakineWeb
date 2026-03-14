@@ -140,7 +140,7 @@ const router = createRouter({
     }
   }
 })
-
+//Design & Development: Serhat Esen - serhatesen.com
 // Update document title and meta description
 router.beforeEach((to, _from, next) => {
   document.title = to.meta.title as string || 'Aktem Makine'
