@@ -33,6 +33,13 @@ export const brands: Brand[] = [
     slug: 'karcher',
     description: 'Dünya lideri temizlik teknolojisi',
   },
+  {
+    id: 'orka',
+    name: 'Orka',
+    slug: 'orka',
+    logo: '/images/orka-logo.png',
+    description: 'Basınçlı yıkama makineleri',
+  },
 ]
 
 export function getBrandBySlug(slug: string): Brand | undefined {
