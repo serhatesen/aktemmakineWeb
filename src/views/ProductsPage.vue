@@ -1,3 +1,4 @@
+<!-- Design & Development: Serhat Esen, serhatesen.com  -->
 <template>
   <div class="min-h-screen bg-background">
     <!-- Hero -->
@@ -11,36 +12,48 @@
         </p>
       </div>
     </section>
-
+    
     <!-- Filters -->
     <section class="bg-white shadow-sm sticky top-16 z-40">
       <div class="container-custom py-4">
         <div class="flex flex-wrap gap-4 items-center">
-          <!-- Product Type Filter -->
+          <!-- Usage Area Filter -->
           <div class="flex gap-2">
             <button
-              @click="toggleProductType('ev')"
+              @click="toggleUsageArea('ev')"
               :class="[
                 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
-                selectedProductType === 'ev'
+                selectedUsageArea === 'ev'
                   ? 'bg-primary text-white shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               ]"
             >
               <Home :size="16" />
-              Ev Tipi
+              Ev
             </button>
             <button
-              @click="toggleProductType('endustri')"
+              @click="toggleUsageArea('ticari')"
               :class="[
                 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
-                selectedProductType === 'endustri'
+                selectedUsageArea === 'ticari'
+                  ? 'bg-primary text-white shadow-md'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ]"
+            >
+              <Building2 :size="16" />
+              Ticari
+            </button>
+            <button
+              @click="toggleUsageArea('sanayi')"
+              :class="[
+                'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
+                selectedUsageArea === 'sanayi'
                   ? 'bg-primary text-white shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               ]"
             >
               <Factory :size="16" />
-              Endüstri Tipi
+              Sanayi
             </button>
           </div>
 
@@ -128,7 +141,7 @@
 import { ref, computed } from 'vue'
 import { useHead } from '@unhead/vue'
 import { useRoute } from 'vue-router'
-import { Home, Factory } from 'lucide-vue-next'
+import { Home, Building2, Factory } from 'lucide-vue-next'
 import { products } from '@/data/products'
 import { brands } from '@/data/brands'
 
@@ -160,7 +173,7 @@ const route = useRoute()
 
 const selectedBrand = ref((route.query.marka as string) || '')
 const selectedCategory = ref((route.query.kategori as string) || '')
-const selectedProductType = ref<'ev' | 'endustri' | ''>((route.query.tip as 'ev' | 'endustri' | '') || '')
+const selectedUsageArea = ref<'ev' | 'ticari' | 'sanayi' | ''>((route.query.kullanim as 'ev' | 'ticari' | 'sanayi' | '') || '')
 const searchQuery = ref('')
 
 const categories = [
@@ -175,7 +188,7 @@ const categories = [
 
 const filteredProducts = computed(() => {
   return products.filter(p => {
-    if (selectedProductType.value && p.productType !== selectedProductType.value) return false
+    if (selectedUsageArea.value && p.usageArea !== selectedUsageArea.value) return false
     if (selectedBrand.value && p.brand !== selectedBrand.value) return false
     if (selectedCategory.value && p.category !== selectedCategory.value) return false
     if (searchQuery.value) {
@@ -187,11 +200,11 @@ const filteredProducts = computed(() => {
   })
 })
 
-const toggleProductType = (type: 'ev' | 'endustri') => {
-  if (selectedProductType.value === type) {
-    selectedProductType.value = ''
+const toggleUsageArea = (area: 'ev' | 'ticari' | 'sanayi') => {
+  if (selectedUsageArea.value === area) {
+    selectedUsageArea.value = ''
   } else {
-    selectedProductType.value = type
+    selectedUsageArea.value = area
   }
 }
 
