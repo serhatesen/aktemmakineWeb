@@ -1,3 +1,5 @@
+<!-- Design & Development: Serhat Esen, serhatesen.com  -->
+
 <template>
   <div>
     <!-- Hero Carousel -->
@@ -84,31 +86,43 @@
           <p class="section-subtitle">
             En popüler ve en çok tercih edilen endüstriyel temizlik makineleri
           </p>
-          <!-- Product Type Filter -->
+          <!-- Usage Area Filter -->
           <div class="flex justify-center gap-2 mt-6">
             <button
-              @click="toggleProductType('ev')"
+              @click="toggleUsageArea('ev')"
               :class="[
                 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
-                selectedProductType === 'ev'
+                selectedUsageArea === 'ev'
                   ? 'bg-primary text-white shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               ]"
             >
               <Home :size="16" />
-              Ev Tipi
+              Ev
             </button>
             <button
-              @click="toggleProductType('endustri')"
+              @click="toggleUsageArea('ticari')"
               :class="[
                 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
-                selectedProductType === 'endustri'
+                selectedUsageArea === 'ticari'
+                  ? 'bg-primary text-white shadow-md'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              ]"
+            >
+              <Building2 :size="16" />
+              Ticari
+            </button>
+            <button
+              @click="toggleUsageArea('sanayi')"
+              :class="[
+                'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
+                selectedUsageArea === 'sanayi'
                   ? 'bg-primary text-white shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               ]"
             >
               <Factory :size="16" />
-              Endüstri Tipi
+              Sanayi
             </button>
           </div>
         </div>
@@ -227,7 +241,7 @@ import { ref, computed } from 'vue'
 import { useHead } from '@unhead/vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay, Pagination, Navigation } from 'swiper/modules'
-import { ArrowRight, Sparkles, Truck, Wrench, Home, Factory } from 'lucide-vue-next'
+import { ArrowRight, Sparkles, Truck, Wrench, Home, Building2, Factory } from 'lucide-vue-next'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
@@ -260,21 +274,21 @@ useHead({
   ],
 })
 
-const selectedProductType = ref<'ev' | 'endustri' | ''>('')
+const selectedUsageArea = ref<'ev' | 'ticari' | 'sanayi' | ''>('')
 
 const featuredProducts = computed(() => {
   let filtered = products.filter(p => p.featured)
-  if (selectedProductType.value) {
-    filtered = filtered.filter(p => p.productType === selectedProductType.value)
+  if (selectedUsageArea.value) {
+    filtered = filtered.filter(p => p.usageArea === selectedUsageArea.value)
   }
   return filtered.slice(0, 8)
 })
 
-const toggleProductType = (type: 'ev' | 'endustri') => {
-  if (selectedProductType.value === type) {
-    selectedProductType.value = ''
+const toggleUsageArea = (area: 'ev' | 'ticari' | 'sanayi') => {
+  if (selectedUsageArea.value === area) {
+    selectedUsageArea.value = ''
   } else {
-    selectedProductType.value = type
+    selectedUsageArea.value = area
   }
 }
 
