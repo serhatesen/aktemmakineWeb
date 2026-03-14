@@ -1,3 +1,4 @@
+<!-- Design & Development: Serhat Esen, serhatesen.com  -->
 <template>
   <header class="sticky top-0 z-50">
     <!-- Main Header Bar -->
@@ -10,7 +11,7 @@
               AKTEM<span class="text-accent">MAKİNE</span>
             </span>
           </router-link>
-
+          
           <!-- Desktop Navigation -->
           <nav class="hidden lg:flex items-center space-x-1">
             <router-link
@@ -245,14 +246,15 @@
             <option value="kompresor">Kompresör</option>
           </select>
 
-          <!-- Type Select -->
+          <!-- Usage Area Select -->
           <select
-            v-model="searchProductType"
+            v-model="searchUsageArea"
             class="border border-gray-300 rounded-lg px-4 py-2 text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-primary min-w-32"
           >
-            <option value="">Tüm Tipler</option>
-            <option value="ev">Ev Tipi (220V)</option>
-            <option value="endustri">Endüstri (380V)</option>
+            <option value="">Tüm Alanlar</option>
+            <option value="ev">Ev</option>
+            <option value="ticari">Ticari</option>
+            <option value="sanayi">Sanayi</option>
           </select>
 
           <!-- Search Button -->
@@ -303,12 +305,13 @@
             </select>
           </div>
           <select
-            v-model="searchProductType"
+            v-model="searchUsageArea"
             class="w-full mt-2 bg-white/10 border border-white/20 rounded px-2 py-1 text-white text-sm"
           >
-            <option value="">Tüm Tipler</option>
-            <option value="ev">Ev Tipi (220V)</option>
-            <option value="endustri">Endüstri (380V)</option>
+            <option value="">Tüm Alanlar</option>
+            <option value="ev">Ev</option>
+            <option value="ticari">Ticari</option>
+            <option value="sanayi">Sanayi</option>
           </select>
           <button
             @click="handleSearch"
@@ -472,7 +475,7 @@ const mobileDropdown = ref<string | null>(null)
 const searchQuery = ref('')
 const searchBrand = ref('')
 const searchCategory = ref('')
-const searchProductType = ref<'ev' | 'endustri' | ''>('')
+const searchUsageArea = ref<'ev' | 'ticari' | 'sanayi' | ''>('')
 
 const brands = [
   { href: '/marka/viper', label: 'Viper', slug: 'viper', logo: 'https://www.endustriyeltemizlikmakinalari.org/wp-content/uploads/viper-logo.png' },
@@ -480,6 +483,7 @@ const brands = [
   { href: '/marka/karcher', label: 'Karcher', slug: 'karcher', logo: 'https://s1.kaercher-media.com/versions/2026.3.0/static/img/kaercher_logo.svg' },
   { href: '/marka/rottest', label: 'Rottest', slug: 'rottest', logo: 'https://aktemmakine.com/wp-content/uploads/2022/01/rottest_logo-1.jpg' },
   { href: '/marka/smart', label: 'Smart', slug: 'smart', logo: 'https://smartmakine.com/wp-content/uploads/2025/04/logo_k.webp' },
+  { href: '/marka/orka', label: 'Orka', slug: 'orka', logo: '/images/orka-logo.png' },
 ]
 
 const devices = [
@@ -506,7 +510,7 @@ const handleSearch = () => {
   if (searchQuery.value) params.set('q', searchQuery.value)
   if (searchBrand.value) params.set('marka', searchBrand.value)
   if (searchCategory.value) params.set('kategori', searchCategory.value)
-  if (searchProductType.value) params.set('tip', searchProductType.value)
+  if (searchUsageArea.value) params.set('kullanim', searchUsageArea.value)
 
   const queryString = params.toString()
   router.push(`/arama${queryString ? '?' + queryString : ''}`)
