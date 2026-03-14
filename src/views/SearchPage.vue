@@ -173,10 +173,10 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Sanayi ve ev tipi temizlik makineleri arasında arama yapın. Ev tipi (220V) ve sanayi tipi (380V) ürünleri filtreleyin.',
+      content: 'Ev, ticari ve sanayi tipi temizlik makineleri arasında arama yapın. Kullanım alanına göre ürünleri filtreleyin.',
     },
     { property: 'og:title', content: 'Ürün Ara - Aktem Makine' },
-    { property: 'og:description', content: 'Sanayi ve ev tipi temizlik makineleri arasında arama yapın.' },
+    { property: 'og:description', content: 'Ev, ticari ve sanayi tipi temizlik makineleri arasında arama yapın.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: 'https://aktemmakine.com/arama' },
   ],
