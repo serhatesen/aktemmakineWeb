@@ -93,6 +93,12 @@ ${urls
   for (const p of wpProducts) {
     const wpSlug = p.slug.replace('wp-', '')
     const wpUrl = `/urun/${wpSlug}/`
+    // WP "Nilfisk" sayfası bir ürün değil marka sayfasıydı; adı sadece marka adı olan
+    // wp girdisini genel isim-arama eşleşmesine düşürmeden marka sayfasına yönlendir
+    if (wpSlug === 'nilfisk') {
+      redirectMap[wpUrl] = '/marka/nilfisk'
+      continue
+    }
     // Map to new clean slug if one exists (same name/brand)
     const matching = products.find((cp) =>
       cp.name.toLowerCase() === p.name.toLowerCase() ||
@@ -126,14 +132,34 @@ ${urls
   }
   Object.assign(redirectMap, legacySlugRedirects)
 
+  // Hedef varlık koruması: legacy redirect hedefleri DB'de gerçekten mevcut mu?
+  // (Eksik hedef build'i durdurmaz, yalnızca uyarı verir.)
+  const productSlugs = new Set(products.map((p) => p.slug))
+  const brandSlugs = new Set(brands.map((b) => b.slug))
+  for (const [from, to] of Object.entries(legacySlugRedirects)) {
+    const targetSlug = to.replace(/^\/(urun|marka)\//, '')
+    const exists = to.startsWith('/marka/') ? brandSlugs.has(targetSlug) : productSlugs.has(targetSlug)
+    if (!exists) {
+      console.warn(`  ⚠ UYARI: legacy redirect hedefi bulunamadı: ${from} -> ${to}`)
+    }
+  }
+
   fs.writeFileSync(path.resolve('redirect_map.json'), JSON.stringify(redirectMap, null, 2))
   console.log(`  ✓ redirect_map.json (${Object.keys(redirectMap).length} redirects)`)
 
   // Generate nginx redirect include file
   if (Object.keys(redirectMap).length > 0) {
     const nginxLines = ['# Auto-generated WP → clean URL redirects']
+    const emitted = new Set<string>()
     for (const [oldPath, newPath] of Object.entries(redirectMap)) {
-      nginxLines.push(`location = ${oldPath} { return 301 ${newPath}; }`)
+      // Hem sondaki eğik çizgili hem eğik çizgisiz varyantı yayınla ki
+      // /urun/viper-as530r/ 301'lenmeden SPA soft-404'e düşmesin
+      const base = oldPath.replace(/\/+$/, '')
+      for (const loc of [base, `${base}/`]) {
+        if (emitted.has(loc)) continue
+        emitted.add(loc)
+        nginxLines.push(`location = ${loc} { return 301 ${newPath}; }`)
+      }
     }
     fs.writeFileSync(path.resolve('redirect_nginx.conf'), nginxLines.join('\n') + '\n')
     console.log(`  ✓ redirect_nginx.conf`)
