@@ -1,6 +1,6 @@
 export type UsageArea = 'ev' | 'profesyonel'
 
-export type BrandSlug = 'viper' | 'nilfisk' | 'karcher' | 'rottest' | 'smart' | 'orka'
+export type BrandSlug = 'nilfisk-viper' | 'nilfisk' | 'karcher' | 'rottest' | 'smart' | 'orka'
 
 export type CategorySlug =
   | 'zemin-temizleme'

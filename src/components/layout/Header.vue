@@ -476,7 +476,7 @@ const searchCategory = ref('')
 const searchUsageArea = ref<'ev' | 'profesyonel' | ''>('')
 
 const brands = [
-  { href: '/marka/viper', label: 'Viper', slug: 'viper', logo: 'https://www.endustriyeltemizlikmakinalari.org/wp-content/uploads/viper-logo.png' },
+  { href: '/marka/nilfisk-viper', label: 'Nilfisk Viper', slug: 'nilfisk-viper', logo: 'https://www.endustriyeltemizlikmakinalari.org/wp-content/uploads/viper-logo.png' },
   { href: '/marka/nilfisk', label: 'Nilfisk', slug: 'nilfisk', logo: 'https://www.nilfisk.com/media/w2kgqg0b/nilfisk_wordmark_cmyk_dark.png' },
   { href: '/marka/karcher', label: 'Karcher', slug: 'karcher', logo: 'https://s1.kaercher-media.com/versions/2026.3.0/static/img/kaercher_logo.svg' },
   { href: '/marka/rottest', label: 'Rottest', slug: 'rottest', logo: 'https://aktemmakine.com/wp-content/uploads/2022/01/rottest_logo-1.jpg' },

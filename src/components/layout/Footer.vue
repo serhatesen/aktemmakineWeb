@@ -114,7 +114,7 @@ import { Phone, Mail, MapPin, Clock } from 'lucide-vue-next'
 
 const productLinks = [
   { href: '/urun', label: 'Tüm Ürünler' },
-  { href: '/marka/viper', label: 'Viper' },
+  { href: '/marka/nilfisk-viper', label: 'Nilfisk Viper' },
   { href: '/marka/nilfisk', label: 'Nilfisk' },
   { href: '/marka/karcher', label: 'Karcher' },
   { href: '/marka/rottest', label: 'Rottest' },
