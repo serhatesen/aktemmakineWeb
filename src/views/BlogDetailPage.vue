@@ -131,11 +131,15 @@ const relatedPosts = computed(() => {
 
 // Dynamic SEO
 const seoTitle = computed(() =>
-  post.value ? `${post.value.title} | Aktem Makine Blog` : 'Yazı Bulunamadı | Aktem Makine'
+  post.value
+    ? (post.value.metaTitle || `${post.value.title} | Aktem Makine Blog`)
+    : 'Yazı Bulunamadı | Aktem Makine'
 )
 
 const seoDescription = computed(() =>
-  post.value ? post.value.excerpt : 'Blog yazısı bulunamadı.'
+  post.value
+    ? (post.value.metaDescription || post.value.excerpt)
+    : 'Blog yazısı bulunamadı.'
 )
 
 useHead({
@@ -158,11 +162,15 @@ useHead({
       type: 'application/ld+json',
       innerHTML: computed(() => {
         if (!post.value) return '{}'
+        if (post.value.schemaJsonLd) {
+          try { return post.value.schemaJsonLd }
+          catch { /* use fallback */ }
+        }
         return JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'BlogPosting',
           headline: post.value.title,
-          description: post.value.excerpt,
+          description: post.value.metaDescription || post.value.excerpt,
           datePublished: post.value.date,
           author: {
             '@type': 'Organization',

@@ -12,43 +12,23 @@
         </p>
       </div>
     </section>
-    
-    <!-- Karcher Coming Soon -->
-    <section v-if="brand?.slug === 'karcher'" class="py-20">
-      <div class="container-custom">
-        <div class="text-center animate__animated animate__fadeIn">
-          <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Clock class="text-gray-400" :size="48" />
-          </div>
-          <h2 class="text-2xl font-bold text-gray-900 mb-4">Ürünlerimiz yakında burada olacak</h2>
-          <p class="text-gray-600 mb-8 max-w-md mx-auto">
-            Karcher ürünleri için hazırlıklar devam ediyor. En kısa sürede sizinle olacağız.
-          </p>
-          <router-link to="/urun" class="btn-primary">
-            Diğer Ürünleri İncele
-          </router-link>
-        </div>
-      </div>
-    </section>
 
-    <!-- Normal Brand Page -->
-    <template v-else>
-      <!-- Filters -->
-      <section class="bg-white shadow-sm sticky top-16 z-40">
-        <div class="container-custom py-4">
-          <div class="flex flex-wrap gap-4 items-center">
-            <div>
-              <label class="text-sm text-gray-600 mr-2">Kategori:</label>
-              <select
-                v-model="selectedCategory"
-                class="border rounded-lg px-3 py-2 text-sm"
-              >
-                <option value="">Tümü</option>
-                <option v-for="cat in availableCategories" :key="cat" :value="cat">
-                  {{ getCategoryLabel(cat) }}
-                </option>
-              </select>
-            </div>
+    <!-- Filters -->
+    <section class="bg-white shadow-sm sticky top-16 z-40">
+      <div class="container-custom py-4">
+        <div class="flex flex-wrap gap-4 items-center">
+          <div>
+            <label class="text-sm text-gray-600 mr-2">Kategori:</label>
+            <select
+              v-model="selectedCategory"
+              class="border rounded-lg px-3 py-2 text-sm"
+            >
+              <option value="">Tümü</option>
+              <option v-for="cat in availableCategories" :key="cat" :value="cat">
+                {{ getCategoryLabel(cat) }}
+              </option>
+            </select>
+          </div>
             <button
               v-if="selectedCategory"
               @click="selectedCategory = ''"
@@ -98,7 +78,6 @@
           </div>
         </div>
       </section>
-    </template>
   </div>
 </template>
 
@@ -106,7 +85,6 @@
 import { ref, computed } from 'vue'
 import { useHead } from '@unhead/vue'
 import { useRoute } from 'vue-router'
-import { Clock } from 'lucide-vue-next'
 import { products } from '@/data/products'
 import { brands } from '@/data/brands'
 
@@ -166,7 +144,8 @@ const getCategoryLabel = (cat: string): string => {
     'yikama': 'Yıkama',
     'hali-yikama': 'Halı Yıkama',
     'cilalama': 'Cilalama',
-    'kompresor': 'Kompresör',
+    'buharli-temizleyici': 'Buharlı Makine',
+    'basincli-yikama': 'Basınçlı Yıkama',
     'aksesuar': 'Aksesuar',
   }
   return labels[cat] || cat

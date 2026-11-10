@@ -36,3 +36,14 @@ coverage/
 
 # Misc
 *.pem
+
+# Database
+prisma/dev.db
+prisma/dev.db-journal
+
+# Crawl output
+scripts/output/
+
+# Generated redirect files
+redirect_map.json
+redirect_nginx.conf

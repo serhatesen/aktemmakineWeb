@@ -162,12 +162,14 @@ const product = computed(() =>
 
 // Dynamic SEO based on product
 const seoTitle = computed(() =>
-  product.value ? `${product.value.name} | Aktem Makine` : 'Ürün Bulunamadı | Aktem Makine'
+  product.value
+    ? (product.value.metaTitle || `${product.value.name} | Aktem Makine`)
+    : 'Ürün Bulunamadı | Aktem Makine'
 )
 
 const seoDescription = computed(() =>
   product.value
-    ? `${product.value.name} - ${product.value.shortDescription}. ${product.value.brand} marka, ${product.value.category} kategorisinde. Profesyonel temizlik ekipmanları için teklif alın.`
+    ? (product.value.metaDescription || `${product.value.name} - ${product.value.shortDescription}. ${product.value.brand} marka, ${product.value.category} kategorisinde. Profesyonel temizlik ekipmanları için teklif alın.`)
     : 'Ürün bulunamadı.'
 )
 
@@ -191,11 +193,15 @@ useHead({
       type: 'application/ld+json',
       innerHTML: computed(() => {
         if (!product.value) return '{}'
+        if (product.value.schemaJsonLd) {
+          try { return product.value.schemaJsonLd }
+          catch { /* use fallback below */ }
+        }
         return JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Product',
           name: product.value.name,
-          description: product.value.description,
+          description: product.value.metaDescription || product.value.description,
           brand: {
             '@type': 'Brand',
             name: product.value.brand.toUpperCase(),

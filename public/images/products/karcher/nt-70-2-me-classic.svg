@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E3F2FD"/>
+      <stop offset="100%" stop-color="#E3F2FD" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg)" rx="0"/>
+  <rect y="680" width="800" height="120" fill="#FFED00"/>
+  <rect y="680" width="800" height="5" fill="#231F20"/>
+  <g transform="translate(260,200)">
+        <ellipse cx="140" cy="200" rx="100" ry="80" fill="#444"/>
+        <rect x="80" y="130" width="120" height="30" rx="10" fill="#555"/>
+        <circle cx="200" cy="100" r="30" fill="#333"/>
+        <rect x="210" y="70" width="15" height="40" rx="4" fill="#555" transform="rotate(-20,215,90)"/>
+        <path d="M80 150 Q40 200 50 300 Q80 350 140 340" stroke="#777" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <circle cx="270" cy="220" r="20" fill="#333"/>
+        <circle cx="270" cy="220" r="12" fill="#000"/>
+        <circle cx="10" cy="220" r="20" fill="#333"/>
+        <circle cx="10" cy="220" r="12" fill="#000"/>
+        <rect x="130" y="280" width="30" height="50" rx="5" fill="#666" transform="rotate(-15,145,305)"/>
+      </g>
+  <text x="400" y="750" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="32" fill="#231F20" letter-spacing="2">KÄRCHER</text>
+  <text x="400" y="600" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="36" fill="#231F20" letter-spacing="-0.5">NT 70/2</text>
+  <text x="400" y="645" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="600" font-size="28" fill="#666">Me Classic</text>
+</svg>
