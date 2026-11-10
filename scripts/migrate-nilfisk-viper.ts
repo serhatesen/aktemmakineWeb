@@ -1,5 +1,7 @@
 // One-off migration: Orka ev→profesyonel, Orka M50 X silme, Viper → Nilfisk Viper (URL dahil)
-// Kullanım: npx tsx scripts/migrate-nilfisk-viper.ts  (idempotent — tekrar çalıştırılabilir)
+// Kullanım: npx tsx scripts/migrate-nilfisk-viper.ts
+// Not: temiz DB'de idempotent; kısmi hata durumunda yedeği geri yükleyip (prisma/dev.db.backup-*)
+// yeniden çalıştırın — kısmi çalıştırma sonrası tekrar denemek dangling referans bırakabilir.
 import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()

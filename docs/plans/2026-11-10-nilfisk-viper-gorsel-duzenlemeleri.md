@@ -197,7 +197,7 @@ Beklenen: `DOĞRULANDI` ve 17 satır; tüm isimler "Nilfisk Viper ..." ile başl
 
 ```bash
 mv public/images/products/viper public/images/products/nilfisk-viper
-ls public/images/products/nilfisk-viper | wc -l   # beklenen: 16
+ls public/images/products/nilfisk-viper | wc -l   # beklenen: 17 (16 ürün jpg + yetim as710r.jpg)
 ```
 
 **Step 2: Boş/yetim Orka klasörlerini sil**
