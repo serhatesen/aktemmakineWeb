@@ -47,3 +47,4 @@ scripts/output/
 # Generated redirect files
 redirect_map.json
 redirect_nginx.conf
+prisma/dev.db.backup*
