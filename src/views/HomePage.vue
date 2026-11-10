@@ -101,28 +101,16 @@
               Ev
             </button>
             <button
-              @click="toggleUsageArea('ticari')"
+              @click="toggleUsageArea('profesyonel')"
               :class="[
                 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
-                selectedUsageArea === 'ticari'
+                selectedUsageArea === 'profesyonel'
                   ? 'bg-primary text-white shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               ]"
             >
               <Building2 :size="16" />
-              Ticari
-            </button>
-            <button
-              @click="toggleUsageArea('sanayi')"
-              :class="[
-                'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
-                selectedUsageArea === 'sanayi'
-                  ? 'bg-primary text-white shadow-md'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              ]"
-            >
-              <Factory :size="16" />
-              Sanayi
+              Profesyonel
             </button>
           </div>
         </div>
@@ -241,7 +229,7 @@ import { ref, computed } from 'vue'
 import { useHead } from '@unhead/vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay, Pagination, Navigation } from 'swiper/modules'
-import { ArrowRight, Sparkles, Truck, Wrench, Home, Building2, Factory } from 'lucide-vue-next'
+import { ArrowRight, Sparkles, Truck, Wrench, Home, Building2 } from 'lucide-vue-next'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
@@ -274,7 +262,7 @@ useHead({
   ],
 })
 
-const selectedUsageArea = ref<'ev' | 'ticari' | 'sanayi' | ''>('')
+const selectedUsageArea = ref<'ev' | 'profesyonel' | ''>('')
 
 const featuredProducts = computed(() => {
   let filtered = products.filter(p => p.featured)
@@ -284,7 +272,7 @@ const featuredProducts = computed(() => {
   return filtered.slice(0, 8)
 })
 
-const toggleUsageArea = (area: 'ev' | 'ticari' | 'sanayi') => {
+const toggleUsageArea = (area: 'ev' | 'profesyonel') => {
   if (selectedUsageArea.value === area) {
     selectedUsageArea.value = ''
   } else {

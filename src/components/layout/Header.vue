@@ -253,8 +253,7 @@
           >
             <option value="">Tüm Alanlar</option>
             <option value="ev">Ev</option>
-            <option value="ticari">Ticari</option>
-            <option value="sanayi">Sanayi</option>
+            <option value="profesyonel">Profesyonel</option>
           </select>
 
           <!-- Search Button -->
@@ -310,8 +309,7 @@
           >
             <option value="">Tüm Alanlar</option>
             <option value="ev">Ev</option>
-            <option value="ticari">Ticari</option>
-            <option value="sanayi">Sanayi</option>
+            <option value="profesyonel">Profesyonel</option>
           </select>
           <button
             @click="handleSearch"
@@ -475,7 +473,7 @@ const mobileDropdown = ref<string | null>(null)
 const searchQuery = ref('')
 const searchBrand = ref('')
 const searchCategory = ref('')
-const searchUsageArea = ref<'ev' | 'ticari' | 'sanayi' | ''>('')
+const searchUsageArea = ref<'ev' | 'profesyonel' | ''>('')
 
 const brands = [
   { href: '/marka/viper', label: 'Viper', slug: 'viper', logo: 'https://www.endustriyeltemizlikmakinalari.org/wp-content/uploads/viper-logo.png' },

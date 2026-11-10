@@ -32,28 +32,16 @@
               Ev
             </button>
             <button
-              @click="toggleUsageArea('ticari')"
+              @click="toggleUsageArea('profesyonel')"
               :class="[
                 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
-                selectedUsageArea === 'ticari'
+                selectedUsageArea === 'profesyonel'
                   ? 'bg-primary text-white shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               ]"
             >
               <Building2 :size="16" />
-              Ticari
-            </button>
-            <button
-              @click="toggleUsageArea('sanayi')"
-              :class="[
-                'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
-                selectedUsageArea === 'sanayi'
-                  ? 'bg-primary text-white shadow-md'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              ]"
-            >
-              <Factory :size="16" />
-              Sanayi
+              Profesyonel
             </button>
           </div>
 
@@ -141,7 +129,7 @@
 import { ref, computed } from 'vue'
 import { useHead } from '@unhead/vue'
 import { useRoute } from 'vue-router'
-import { Home, Building2, Factory } from 'lucide-vue-next'
+import { Home, Building2 } from 'lucide-vue-next'
 import { products } from '@/data/products'
 import { brands } from '@/data/brands'
 
@@ -173,7 +161,10 @@ const route = useRoute()
 
 const selectedBrand = ref((route.query.marka as string) || '')
 const selectedCategory = ref((route.query.kategori as string) || '')
-const selectedUsageArea = ref<'ev' | 'ticari' | 'sanayi' | ''>((route.query.kullanim as 'ev' | 'ticari' | 'sanayi' | '') || '')
+const rawKullanim = (route.query.kullanim as string) || ''
+const selectedUsageArea = ref<'ev' | 'profesyonel' | ''>(
+  rawKullanim === 'ticari' || rawKullanim === 'sanayi' ? 'profesyonel' : rawKullanim === 'ev' ? 'ev' : ''
+)
 const searchQuery = ref('')
 
 const categories = [
@@ -183,7 +174,8 @@ const categories = [
   { value: 'yikama', label: 'Yıkama' },
   { value: 'hali-yikama', label: 'Halı Yıkama' },
   { value: 'cilalama', label: 'Cilalama' },
-  { value: 'kompresor', label: 'Kompresör' },
+  { value: 'basincli-yikama', label: 'Basınçlı Yıkama' },
+  { value: 'buharli-temizleyici', label: 'Buharlı Makine' },
 ]
 
 const filteredProducts = computed(() => {
@@ -200,7 +192,7 @@ const filteredProducts = computed(() => {
   })
 })
 
-const toggleUsageArea = (area: 'ev' | 'ticari' | 'sanayi') => {
+const toggleUsageArea = (area: 'ev' | 'profesyonel') => {
   if (selectedUsageArea.value === area) {
     selectedUsageArea.value = ''
   } else {

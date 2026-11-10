@@ -44,28 +44,16 @@
               Ev
             </button>
             <button
-              @click="toggleUsageArea('ticari')"
+              @click="toggleUsageArea('profesyonel')"
               :class="[
                 'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
-                selectedUsageArea === 'ticari'
+                selectedUsageArea === 'profesyonel'
                   ? 'bg-primary text-white shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
               ]"
             >
               <Building2 :size="16" />
-              Ticari
-            </button>
-            <button
-              @click="toggleUsageArea('sanayi')"
-              :class="[
-                'px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2',
-                selectedUsageArea === 'sanayi'
-                  ? 'bg-primary text-white shadow-md'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              ]"
-            >
-              <Factory :size="16" />
-              Sanayi
+              Profesyonel
             </button>
           </div>
 
@@ -163,7 +151,7 @@
 import { ref, computed, watch } from 'vue'
 import { useHead } from '@unhead/vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Search, Home, Building2, Factory } from 'lucide-vue-next'
+import { Search, Home, Building2 } from 'lucide-vue-next'
 import { products } from '@/data/products'
 import { brands } from '@/data/brands'
 
@@ -173,10 +161,10 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Ev, ticari ve sanayi tipi temizlik makineleri arasında arama yapın. Kullanım alanına göre ürünleri filtreleyin.',
+      content: 'Ev ve profesyonel tipi temizlik makineleri arasında arama yapın. Kullanım alanına göre ürünleri filtreleyin.',
     },
     { property: 'og:title', content: 'Ürün Ara - Aktem Makine' },
-    { property: 'og:description', content: 'Ev, ticari ve sanayi tipi temizlik makineleri arasında arama yapın.' },
+    { property: 'og:description', content: 'Ev ve profesyonel tipi temizlik makineleri arasında arama yapın.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: 'https://aktemmakine.com/arama' },
   ],
@@ -191,7 +179,7 @@ const router = useRouter()
 const searchQuery = ref('')
 const selectedBrand = ref('')
 const selectedCategory = ref('')
-const selectedUsageArea = ref<'ev' | 'ticari' | 'sanayi' | ''>('')
+const selectedUsageArea = ref<'ev' | 'profesyonel' | ''>('')
 
 const categories = [
   { value: 'zemin-temizleme', label: 'Zemin Temizleme' },
@@ -200,7 +188,8 @@ const categories = [
   { value: 'yikama', label: 'Yıkama' },
   { value: 'hali-yikama', label: 'Halı Yıkama' },
   { value: 'cilalama', label: 'Cilalama' },
-  { value: 'kompresor', label: 'Kompresör' },
+  { value: 'basincli-yikama', label: 'Basınçlı Yıkama' },
+  { value: 'buharli-temizleyici', label: 'Buharlı Makine' },
 ]
 
 // URL parametrelerini oku - hem mount'ta hem değişikliklerde
@@ -208,12 +197,13 @@ const readQueryParams = () => {
   const q = route.query.q as string
   const marka = route.query.marka as string
   const kategori = route.query.kategori as string
-  const tip = route.query.kullanim as 'ev' | 'ticari' | 'sanayi' | ''
+  const tip = route.query.kullanim as string
 
   searchQuery.value = q || ''
   selectedBrand.value = marka || ''
   selectedCategory.value = kategori || ''
-  selectedUsageArea.value = tip || ''
+  // Eski filtre değerleri (ticari/sanayi) profesyonel'e yönlendirilir
+  selectedUsageArea.value = tip === 'ticari' || tip === 'sanayi' ? 'profesyonel' : tip === 'ev' ? 'ev' : ''
 }
 
 // Route değişikliklerini izle
@@ -257,7 +247,7 @@ const clearFilters = () => {
   router.replace('/arama')
 }
 
-const toggleUsageArea = (area: 'ev' | 'ticari' | 'sanayi') => {
+const toggleUsageArea = (area: 'ev' | 'profesyonel') => {
   if (selectedUsageArea.value === area) {
     selectedUsageArea.value = ''
   } else {

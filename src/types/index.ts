@@ -1,4 +1,4 @@
-export type UsageArea = 'ev' | 'ticari' | 'sanayi'
+export type UsageArea = 'ev' | 'profesyonel'
 
 export type BrandSlug = 'viper' | 'nilfisk' | 'karcher' | 'rottest' | 'smart' | 'orka'
 
@@ -10,7 +10,7 @@ export type CategorySlug =
   | 'yikama'
   | 'hali-yikama'
   | 'basincli-yikama'
-  | 'kompresor'
+  | 'buharli-temizleyici'
   | 'kopuk-tanki'
   | 'aksesuar'
   | 'pad'
@@ -40,6 +40,14 @@ export interface Product {
   usageArea: UsageArea
   featured: boolean
   relatedProducts: string[]
+  metaTitle?: string
+  metaDescription?: string
+  h1?: string
+  h2?: string
+  schemaJsonLd?: string
+  aeoQa?: string
+  internalLinks?: string
+  status?: string
 }
 
 export interface Accessory {
@@ -66,6 +74,9 @@ export interface BlogPost {
   image: string
   tags: string[]
   category: string
+  metaTitle?: string
+  metaDescription?: string
+  schemaJsonLd?: string
 }
 
 export interface HeroSlide {

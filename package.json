@@ -5,29 +5,41 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc && vite build",
+    "build": "npm run generate && npm run sitemap && vue-tsc && vite build",
     "preview": "vite preview",
-    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix"
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",
+    "db:push": "prisma db push",
+    "db:seed": "npx tsx prisma/seed.ts",
+    "db:studio": "prisma studio",
+    "generate": "npx tsx scripts/generate-data.ts",
+    "sitemap": "npx tsx scripts/generate-sitemap.ts",
+    "crawl": "npx tsx scripts/crawl-aktemmakine.ts",
+    "import-wp": "npx tsx scripts/import-wp-products.ts",
+    "import-karcher": "npx tsx scripts/import-karcher.ts"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.3.3",
-    "@unhead/vue": "^1.11.14",
+    "@emailjs/browser": "^4.4.1",
+    "@prisma/client": "^5.22.0",
+    "@unhead/vue": "^1.11.20",
     "animate.css": "^4.1.1",
     "lucide-vue-next": "^0.417.0",
-    "pinia": "^2.1.7",
-    "swiper": "^11.1.4",
-    "vue": "^3.4.21",
-    "vue-router": "^4.3.0",
-    "zod": "^3.23.8"
+    "pinia": "^2.3.1",
+    "swiper": "^11.2.10",
+    "vue": "^3.5.45",
+    "vue-router": "^4.6.4",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@types/node": "^20.14.12",
-    "@vitejs/plugin-vue": "^5.0.4",
-    "autoprefixer": "^10.4.19",
-    "postcss": "^8.4.39",
-    "tailwindcss": "^3.4.7",
-    "typescript": "^5.5.3",
-    "vite": "^5.3.4",
-    "vue-tsc": "^2.0.26"
+    "@types/node": "^20.19.43",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "autoprefixer": "^10.6.2",
+    "cheerio": "^1.0.0",
+    "postcss": "^8.5.32",
+    "prisma": "^5.22.0",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vue-tsc": "^2.2.12"
   }
 }
