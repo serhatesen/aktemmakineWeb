@@ -102,6 +102,30 @@ ${urls
       redirectMap[wpUrl] = `/urun/${matching.slug}`
     }
   }
+
+  // Kalıcı slug redirect'leri (Nilfisk Viper yeniden adlandırma, 2026-11)
+  const legacySlugRedirects: Record<string, string> = {
+    '/marka/viper': '/marka/nilfisk-viper',
+    '/urun/viper-as380b': '/urun/nilfisk-viper-as380b',
+    '/urun/viper-as430c': '/urun/nilfisk-viper-as430c',
+    '/urun/viper-as4325b': '/urun/nilfisk-viper-as4325b',
+    '/urun/viper-as4335c': '/urun/nilfisk-viper-as4335c',
+    '/urun/viper-as510b': '/urun/nilfisk-viper-as510b',
+    '/urun/viper-as5160': '/urun/nilfisk-viper-as5160',
+    '/urun/viper-as5160t': '/urun/nilfisk-viper-as5160t',
+    '/urun/viper-as530r': '/urun/nilfisk-viper-as530r',
+    '/urun/viper-as850r': '/urun/nilfisk-viper-as850r',
+    '/urun/viper-as1050r': '/urun/nilfisk-viper-as1050r',
+    '/urun/viper-ls160-ctr': '/urun/nilfisk-viper-ls160-ctr',
+    '/urun/viper-dsu15': '/urun/nilfisk-viper-dsu15',
+    '/urun/viper-lsu375': '/urun/nilfisk-viper-lsu375',
+    '/urun/viper-ros1300': '/urun/nilfisk-viper-ros1300',
+    '/urun/viper-wolf130': '/urun/nilfisk-viper-wolf130',
+    '/urun/viper-car275': '/urun/nilfisk-viper-car275',
+    '/urun/viper-cex410': '/urun/nilfisk-viper-cex410',
+  }
+  Object.assign(redirectMap, legacySlugRedirects)
+
   fs.writeFileSync(path.resolve('redirect_map.json'), JSON.stringify(redirectMap, null, 2))
   console.log(`  ✓ redirect_map.json (${Object.keys(redirectMap).length} redirects)`)
 
