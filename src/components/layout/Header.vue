@@ -2,14 +2,18 @@
 <template>
   <header class="sticky top-0 z-50">
     <!-- Main Header Bar -->
-    <div class="bg-secondary text-white shadow-lg">
+    <div class="bg-black text-white shadow-lg">
       <div class="container-custom">
-        <div class="flex items-center justify-between h-16 md:h-20">
+        <div class="flex items-center justify-between h-20 md:h-24">
           <!-- Logo -->
-          <router-link to="/" class="flex items-center">
-            <span class="text-xl md:text-2xl font-bold text-white">
-              AKTEM<span class="text-accent">MAKİNE</span>
-            </span>
+          <router-link to="/" class="flex items-center shrink-0" aria-label="Aktem Makine ana sayfa">
+            <img
+              src="/images/aktem-logo.jpg"
+              alt="Aktem Makine"
+              class="h-11 md:h-14 w-auto select-none"
+              width="290"
+              height="68"
+            />
           </router-link>
           
           <!-- Desktop Navigation -->
@@ -269,7 +273,7 @@
     </div>
 
     <!-- Mobile Menu -->
-    <div v-if="isMenuOpen" class="lg:hidden bg-secondary border-t border-white/10">
+    <div v-if="isMenuOpen" class="lg:hidden bg-black border-t border-white/10">
       <nav class="container-custom py-4 space-y-2">
         <!-- Mobile Search -->
         <div class="bg-white/10 rounded-lg p-3 mb-4">
@@ -476,12 +480,12 @@ const searchCategory = ref('')
 const searchUsageArea = ref<'ev' | 'profesyonel' | ''>('')
 
 const brands = [
-  { href: '/marka/nilfisk-viper', label: 'Nilfisk Viper', slug: 'nilfisk-viper', logo: 'https://www.endustriyeltemizlikmakinalari.org/wp-content/uploads/viper-logo.png' },
-  { href: '/marka/nilfisk', label: 'Nilfisk', slug: 'nilfisk', logo: 'https://www.nilfisk.com/media/w2kgqg0b/nilfisk_wordmark_cmyk_dark.png' },
-  { href: '/marka/karcher', label: 'Karcher', slug: 'karcher', logo: 'https://s1.kaercher-media.com/versions/2026.3.0/static/img/kaercher_logo.svg' },
-  { href: '/marka/rottest', label: 'Rottest', slug: 'rottest', logo: 'https://aktemmakine.com/wp-content/uploads/2022/01/rottest_logo-1.jpg' },
-  { href: '/marka/smart', label: 'Smart', slug: 'smart', logo: 'https://smartmakine.com/wp-content/uploads/2025/04/logo_k.webp' },
-  { href: '/marka/orka', label: 'Orka', slug: 'orka', logo: '/images/orka-logo.png' },
+  { href: '/marka/nilfisk-viper', label: 'Nilfisk Viper', slug: 'nilfisk-viper', logo: '/images/brands/viper.png' },
+  { href: '/marka/nilfisk', label: 'Nilfisk', slug: 'nilfisk', logo: '/images/brands/nilfisk.png' },
+  { href: '/marka/karcher', label: 'Karcher', slug: 'karcher', logo: '/images/brands/karcher.svg' },
+  { href: '/marka/rottest', label: 'Rottest', slug: 'rottest', logo: '/images/brands/rottest.png' },
+  { href: '/marka/smart', label: 'Smart', slug: 'smart', logo: '/images/brands/smart.png' },
+  { href: '/marka/orka', label: 'Orka', slug: 'orka', logo: '/images/brands/orka.png' },
 ]
 
 const devices = [

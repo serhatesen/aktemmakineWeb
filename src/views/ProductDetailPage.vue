@@ -46,7 +46,7 @@
           <p class="text-gray-600 text-lg mb-6">{{ product.shortDescription }}</p>
 
           <!-- Features -->
-          <div class="mb-8">
+          <div v-if="product.features.length" class="mb-8">
             <h3 class="font-bold text-lg mb-3">Özellikler</h3>
             <ul class="space-y-2">
               <li v-for="feature in product.features" :key="feature" class="flex items-start gap-2">

@@ -19,20 +19,20 @@
           :key="slide.id"
           class="relative"
         >
-          <div class="absolute inset-0 bg-gradient-to-r from-secondary/90 to-primary/70" />
           <div
             class="absolute inset-0 bg-cover bg-center"
             :style="{ backgroundImage: `url(${slide.image})` }"
           />
+          <div class="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/70 to-primary/30" />
           <div class="container-custom relative h-full flex items-center">
             <div class="max-w-2xl">
               <h1
-                class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white animate__animated animate__fadeInUp"
+                class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] animate__animated animate__fadeInUp"
               >
                 {{ slide.title }}
               </h1>
               <p
-                class="text-xl md:text-2xl mb-8 text-white/90 animate__animated animate__fadeInUp animate__delay-200ms"
+                class="text-xl md:text-2xl mb-8 text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] animate__animated animate__fadeInUp animate__delay-200ms"
               >
                 {{ slide.subtitle }}
               </p>
@@ -74,6 +74,41 @@
             <h3 class="text-xl font-bold mb-2">{{ feature.title }}</h3>
             <p class="text-gray-600">{{ feature.description }}</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands -->
+    <section class="py-16 bg-white border-t border-gray-100">
+      <div class="container-custom">
+        <div class="text-center mb-10">
+          <h2 class="section-title animate__animated animate__fadeIn">Markalarımız</h2>
+          <p class="section-subtitle">
+            Dünya lideri temizlik makinesi markalarının Türkiye distribütörü
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
+          <router-link
+            v-for="(brand, index) in brands"
+            :key="brand.id"
+            :to="`/marka/${brand.slug}`"
+            class="bg-gray-50 border border-gray-100 rounded-xl p-4 md:p-5 hover:bg-white hover:border-primary/20 hover:shadow-md transition-all duration-300 group text-center animate__animated animate__fadeIn"
+            :style="{ animationDelay: `${index * 100}ms` }"
+          >
+            <div class="h-20 md:h-24 flex items-center justify-center mb-3">
+              <img
+                v-if="brand.logo"
+                :src="brand.logo"
+                :alt="`${brand.name} logo`"
+                class="max-h-full max-w-full object-contain"
+              />
+              <span v-else class="text-xl md:text-2xl font-bold text-gray-500 group-hover:text-primary transition-colors">
+                {{ brand.name }}
+              </span>
+            </div>
+            <p class="text-xs md:text-sm text-gray-600">{{ brand.description }}</p>
+          </router-link>
         </div>
       </div>
     </section>
@@ -156,35 +191,6 @@
           >
             Tüm ürünleri görüntüle
             <ArrowRight :size="18" />
-          </router-link>
-        </div>
-      </div>
-    </section>
-
-    <!-- Brands -->
-    <section class="py-16 bg-white">
-      <div class="container-custom">
-        <div class="text-center mb-12">
-          <h2 class="section-title animate__animated animate__fadeIn">Markalarımız</h2>
-          <p class="section-subtitle">
-            Dünya lideri temizlik makinesi markalarının Türkiye distribütörü
-          </p>
-        </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
-          <router-link
-            v-for="(brand, index) in brands"
-            :key="brand.id"
-            :to="`/marka/${brand.slug}`"
-            class="bg-gray-50 rounded-xl p-6 hover:bg-primary/5 transition-all duration-300 group text-center animate__animated animate__fadeIn"
-            :style="{ animationDelay: `${index * 100}ms` }"
-          >
-            <div class="h-16 flex items-center justify-center mb-3">
-              <span class="text-2xl font-bold text-gray-400 group-hover:text-primary transition-colors">
-                {{ brand.name }}
-              </span>
-            </div>
-            <p class="text-sm text-gray-600">{{ brand.description }}</p>
           </router-link>
         </div>
       </div>

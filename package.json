@@ -15,7 +15,10 @@
     "sitemap": "npx tsx scripts/generate-sitemap.ts",
     "crawl": "npx tsx scripts/crawl-aktemmakine.ts",
     "import-wp": "npx tsx scripts/import-wp-products.ts",
-    "import-karcher": "npx tsx scripts/import-karcher.ts"
+    "import-karcher": "npx tsx scripts/import-karcher.ts",
+    "products:add": "npx tsx scripts/add-products.ts && npm run generate",
+    "specs:apply": "npx tsx scripts/apply-product-specs.ts && npm run generate",
+    "images:fetch": "npx tsx scripts/fetch-product-images.ts && npm run generate"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
